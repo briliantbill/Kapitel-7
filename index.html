@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Kapitel 7 · Arbeitsalltag</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: buku tulis kotak-kotak (Karoheft). Kolom kiri = daftar isi, kanan = halaman dengan garis margin merah; nomor bagian di margin. */
+:root{
+  --paper:#eef2f6; --sheet:#ffffff; --grid:#e6ecf2; --ink:#15213a; --muted:#59657a; --line:#cdd6e1;
+  --rand:#cc3a2e; --trans:#2b7150; --blue:#1d4c9c; --mark-bg:#ffe456; --mark-fg:#15213a; --chip:#eaf0f6; --chip-hi:#dbe5f0;
+  --f-head:"Barlow Semi Condensed","Arial Narrow","Roboto Condensed",sans-serif;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",Roboto,system-ui,sans-serif;
+  --gut:64px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d131b; --sheet:#141c26; --grid:#1a2430; --ink:#e6ebf1; --muted:#9ba7b7; --line:#2b3747;
+    --rand:#ff6d60; --trans:#86d2a8; --blue:#98b9ff; --mark-bg:#e4c63c; --mark-fg:#10161e; --chip:#1d2835; --chip-hi:#283647;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d131b; --sheet:#141c26; --grid:#1a2430; --ink:#e6ebf1; --muted:#9ba7b7; --line:#2b3747;
+  --rand:#ff6d60; --trans:#86d2a8; --blue:#98b9ff; --mark-bg:#e4c63c; --mark-fg:#10161e; --chip:#1d2835; --chip-hi:#283647;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:1.125rem;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+h1,h2,h3{font-family:var(--f-head);font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+
+/* daftar isi */
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:grid;gap:18px}
+.toc .brand{font-family:var(--f-head);font-weight:600;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:t}
+.toc a{display:grid;grid-template-columns:1.8em 1fr;align-items:baseline;padding:5px 8px;border-radius:4px;color:var(--ink);text-decoration:none;font-size:1rem;line-height:1.3}
+.toc a span{font-family:var(--f-head);font-weight:700;color:var(--rand)}
+.toc a:hover{background:var(--chip)}
+.toc a.on{background:var(--sheet);box-shadow:inset 3px 0 0 var(--rand)}
+.tools{display:grid;gap:10px;font-size:.92rem}
+.tools .lbl{font-family:var(--f-head);font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-size:.85rem}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--sheet)}
+.seg button{border:0;background:none;padding:5px 10px;font-size:.92rem}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.hint{color:var(--muted);font-size:.88rem;line-height:1.45}
+
+/* halaman */
+.sheet{background-color:var(--sheet);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;position:relative;padding:40px 40px 56px calc(var(--gut) + 28px);border:1px solid var(--line);min-width:0}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:var(--gut);width:2px;background:var(--rand);opacity:.75}
+.top{display:grid;gap:10px;padding-bottom:30px;border-bottom:2px solid var(--ink);margin-bottom:8px}
+.top .kick{font-family:var(--f-head);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--rand);font-size:1rem}
+.top h1{font-size:clamp(2.6rem,6vw,4.2rem);letter-spacing:-.01em}
+.top p{max-width:62ch;color:var(--muted)}
+
+.sec{padding-top:46px;display:grid;gap:18px;scroll-margin-top:20px}
+.sec-h{position:relative;display:grid;gap:2px}
+.sec-h .nr{position:absolute;left:calc(-1 * var(--gut) - 28px);width:var(--gut);text-align:center;top:-4px;
+  font-family:var(--f-head);font-weight:700;font-size:2.6rem;color:var(--rand);line-height:1}
+.sec-h .de-t{font-family:var(--f-head);font-weight:600;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sec-h h2{font-size:clamp(1.8rem,3.4vw,2.4rem)}
+.lead{max-width:64ch;font-size:1.15rem}
+.lead b{color:var(--rand)}
+h3{font-size:1.35rem;margin-top:10px}
+.txt{max-width:66ch}
+
+/* baris Jerman dengan terjemahan di atas */
+.ln{display:flex;flex-direction:column;gap:0}
+.ln .id{font-style:italic;color:var(--trans);font-size:.86em;line-height:1.3}
+.ln .de{font-weight:700;font-size:1.12em;line-height:1.35}
+.big .ln .de{font-size:1.5em}
+.no-id .ln .id,.no-id .id-h{color:transparent;background:var(--chip);border-radius:3px;cursor:pointer;user-select:none;width:fit-content;min-width:4em}
+.no-id .ln .id.show,.no-id .id-h.show{color:var(--trans);background:none}
+mark.e{background:var(--mark-bg);color:var(--mark-fg);padding:0 .08em;border-radius:2px;font-weight:700}
+.x{color:var(--rand);text-decoration:line-through;text-decoration-thickness:2px}
+.ok{color:var(--trans)}
+.spk{display:inline-grid;place-items:center;width:1.7em;height:1.7em;margin-left:.35em;vertical-align:-.3em;border:1px solid var(--line);border-radius:50%;background:var(--sheet);color:var(--blue);padding:0}
+.spk svg{width:.95em;height:.95em}
+.spk:hover{background:var(--chip)}
+.nospeech .spk{display:none}
+
+.lines{display:grid;gap:12px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.cols>*{min-width:0;display:grid;gap:12px;align-content:start}
+.colh{font-family:var(--f-head);font-weight:700;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;padding-bottom:4px;border-bottom:1px solid var(--line)}
+
+.awas{display:grid;gap:8px;max-width:66ch}
+.awas>.tag{font-family:var(--f-head);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rand);font-size:.95rem}
+.tip>.tag{color:var(--blue)}
+
+/* panel yang "ditempel" di halaman */
+.panel{background:var(--sheet);border:1.5px solid var(--ink);padding:20px;display:grid;gap:16px;box-shadow:4px 4px 0 var(--chip-hi)}
+.panel .ph{font-family:var(--f-head);font-weight:700;font-size:1.1rem;letter-spacing:.05em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.panel .ph small{font-family:var(--f-body);font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--chip);padding:6px 12px;border-radius:4px;font-size:1rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.btn{border:1.5px solid var(--ink);background:var(--sheet);padding:6px 14px;border-radius:4px;font-weight:700;font-size:.98rem}
+.btn.pri{background:var(--ink);color:var(--sheet)}
+.out{min-height:3em}
+
+/* tabel */
+.tw{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;background:var(--sheet)}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{font-family:var(--f-head);font-weight:700;font-size:1.05rem;letter-spacing:.02em;background:var(--chip)}
+td .ln .de{font-size:1.02em}
+.num{font-variant-numeric:tabular-nums}
+
+/* salam: garis waktu */
+.day{display:grid;grid-template-columns:6fr 7fr 4fr 3fr;gap:3px}
+.day button{border:1px solid var(--line);background:var(--chip);padding:10px 6px 8px;text-align:left;display:grid;gap:2px;min-width:0;border-radius:0}
+.day button b{font-family:var(--f-head);font-size:1.05rem}
+.day button small{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.day button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.day button[aria-pressed="true"] small{color:inherit;opacity:.8}
+
+/* du / Sie */
+.sit{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.sit button{border:1px solid var(--line);background:var(--sheet);text-align:left;padding:12px;display:grid;gap:6px;min-height:92px;align-content:start}
+.sit .ans{font-family:var(--f-head);font-weight:700;font-size:1.6rem;line-height:1}
+.sit .ans.du{color:var(--trans)} .sit .ans.sie{color:var(--blue)}
+.sit .why{font-size:.88rem;color:var(--muted)}
+
+/* konjugasi */
+.conj-out{display:grid;gap:10px}
+.conj-big{font-family:var(--f-head);font-size:clamp(2.4rem,7vw,4rem);font-weight:700;line-height:1}
+.conj-big .p{color:var(--muted);font-weight:500}
+.rule{display:flex;gap:6px;flex-wrap:wrap;font-family:var(--f-head);font-weight:700;font-size:1.4rem}
+.rule span{border:1.5px solid var(--ink);padding:2px 10px;background:var(--sheet)}
+.rule span.on{background:var(--mark-bg);color:var(--mark-fg)}
+
+
+/* warna artikel (strategi buku: der biru, das hijau, die merah) */
+:root{--c-der:#1d4c9c;--c-das:#1f7a45;--c-die:#c0392b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-der:#8fb2ff;--c-das:#7fd3a3;--c-die:#ff8a7d}}
+:root[data-theme="dark"]{--c-der:#8fb2ff;--c-das:#7fd3a3;--c-die:#ff8a7d}
+.a-der{color:var(--c-der)} .a-das{color:var(--c-das)} .a-die{color:var(--c-die)}
+
+/* mesin konjugasi */
+.stage{display:flex;align-items:flex-end;gap:.3em;flex-wrap:wrap;font-family:var(--f-head);font-weight:700;font-size:clamp(2.4rem,8vw,4.2rem);line-height:1.15;min-height:1.6em;padding:4px 0}
+.stage .pron{color:var(--muted);font-weight:500;transition:opacity .4s ease,transform .4s ease}
+.stage.s0 .pron{opacity:0;transform:translateX(-.25em)}
+.stage .word{display:inline-flex;align-items:flex-end;white-space:nowrap}
+.stage .vw{display:inline-flex}
+.stage .vw .o,.stage .vw .n,.stage .ins,.stage .inf,.stage .end{display:inline-block;overflow:hidden;vertical-align:bottom}
+.stage .vw .o{max-width:1.6em;transition:max-width .45s ease .25s,opacity .3s ease .25s,transform .45s ease .25s}
+.stage .vw .n{max-width:0;opacity:0;transform:translateY(-.7em);background:color-mix(in srgb,var(--blue) 20%,transparent);color:var(--blue);border-radius:3px;
+  transition:max-width .45s ease .45s,opacity .35s ease .45s,transform .5s cubic-bezier(.3,1.5,.5,1) .45s}
+.stage.chg.s2 .vw .o,.stage.chg.s3 .vw .o{max-width:0;opacity:0;transform:translateY(.5em)}
+.stage.chg.s2 .vw .n,.stage.chg.s3 .vw .n{max-width:1.6em;opacity:1;transform:none}
+.stage .ins{max-width:0;opacity:0;transform:translateY(-.7em);color:var(--blue);background:color-mix(in srgb,var(--blue) 20%,transparent);border-radius:3px;
+  transition:max-width .45s ease,opacity .3s ease,transform .5s cubic-bezier(.3,1.5,.5,1)}
+.stage.insE.s2 .ins,.stage.insE.s3 .ins{max-width:1em;opacity:1;transform:none}
+.stage .inf{max-width:1.6em;position:relative;transition:color .3s,max-width .5s ease .55s,opacity .4s ease .55s,transform .5s ease .55s}
+.stage .inf::after{content:"";position:absolute;left:0;right:0;top:56%;height:.08em;background:var(--rand);transform:scaleX(0);transform-origin:left;transition:transform .35s ease .1s}
+.stage.s1 .inf,.stage.s2 .inf,.stage.s3 .inf{color:var(--rand);max-width:0;opacity:0;transform:translateY(.45em) rotate(8deg)}
+.stage.s1 .inf::after,.stage.s2 .inf::after,.stage.s3 .inf::after{transform:scaleX(1)}
+.stage .end{max-width:0;opacity:0;transform:translateY(-.6em);background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;
+  transition:max-width .45s ease,opacity .3s ease,transform .5s cubic-bezier(.3,1.5,.5,1),padding .45s}
+.stage.s3 .end{max-width:2.4em;opacity:1;transform:none;padding:0 .04em}
+.stage .slot{display:none}
+.stage.ask .slot{display:inline-block;width:1.25em;height:.95em;margin-left:.06em;border:.06em dashed var(--rand);border-radius:3px;background:var(--chip)}
+.stage.shake .slot{animation:shk .4s}
+@keyframes shk{20%{transform:translateX(-.12em)}40%{transform:translateX(.12em)}60%{transform:translateX(-.08em)}80%{transform:translateX(.06em)}}
+.stage.noanim *,.stage.noanim *::after,.mstage.noanim *{transition:none!important}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:1.02rem}
+.steps li{display:grid;grid-template-columns:1.6em 1fr;align-items:baseline;opacity:.35;transition:opacity .3s}
+.steps li b{font-family:var(--f-head);font-size:1.2rem;color:var(--rand)}
+.steps li.on{opacity:1}
+.steps li.now>span{background:color-mix(in srgb,var(--mark-bg) 35%,transparent);width:fit-content;padding:0 4px;border-radius:2px}
+.steps .sx{font-weight:700}
+.steps .cut{color:var(--rand);text-decoration:line-through;text-decoration-thickness:2px;font-weight:700}
+.endpick{display:flex;gap:10px;flex-wrap:wrap}
+.endpick .wchip{font-size:1.5rem;min-width:3em;font-family:var(--f-head)}
+.endpick .wchip:hover{background:var(--mark-bg);color:var(--mark-fg)}
+.chips .grp-l{font-size:.85rem;color:var(--muted);align-self:center;font-family:var(--f-head);letter-spacing:.05em;text-transform:uppercase;margin-right:2px}
+
+/* skala gern */
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.scale button{border:1px solid var(--line);background:var(--chip);padding:8px 6px;display:grid;gap:2px;text-align:left;min-width:0;border-radius:0}
+.scale button b{font-family:var(--f-head);font-size:1.15rem;line-height:1.1}
+.scale button small{color:var(--muted);font-size:.8rem}
+.scale button .f{font-size:1.3rem;line-height:1}
+.scale button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.scale button[aria-pressed="true"] small{color:inherit;opacity:.8}
+
+/* ja/nein: token & nada */
+.tok.vb .tde{background:var(--mark-bg);color:var(--mark-fg);padding:0 .12em;border-radius:3px;width:fit-content}
+.tone{display:flex;align-items:center;gap:10px;min-height:44px}
+.tone svg{width:120px;height:40px;overflow:visible}
+.tone path{fill:none;stroke:var(--rand);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.1s ease}
+.tone.go path{stroke-dashoffset:0}
+.tone .lab{font-family:var(--f-head);font-weight:700;font-size:1.2rem}
+
+/* morph: profesi & jamak */
+.mstage{display:flex;align-items:flex-end;gap:.35em;flex-wrap:wrap;font-family:var(--f-head);font-weight:700;font-size:clamp(2.4rem,8vw,4.2rem);line-height:1.15;min-height:1.6em}
+.mstage .art{display:inline-flex}
+.mstage .art span,.mstage .vw span,.mstage .end{display:inline-block;overflow:hidden;vertical-align:bottom}
+.mstage .a1{max-width:3em;transition:max-width .4s ease .2s,opacity .3s ease .2s,transform .4s ease .2s}
+.mstage .a2{max-width:0;opacity:0;transform:translateY(-.6em);transition:max-width .4s ease .4s,opacity .3s ease .4s,transform .5s cubic-bezier(.3,1.5,.5,1) .4s}
+.mstage.artchg.m1 .a1,.mstage.artchg.m2 .a1,.mstage.artchg.m3 .a1{max-width:0;opacity:0;transform:translateY(.5em)}
+.mstage.artchg.m1 .a2,.mstage.artchg.m2 .a2,.mstage.artchg.m3 .a2{max-width:3em;opacity:1;transform:none}
+.mstage .word{display:inline-flex;white-space:nowrap}
+.mstage .vw .o{max-width:1.4em;transition:max-width .4s ease .2s,opacity .3s ease .2s,transform .4s ease .2s}
+.mstage .vw .n{max-width:0;opacity:0;transform:translateY(-.7em);color:var(--blue);background:color-mix(in srgb,var(--blue) 20%,transparent);border-radius:3px;
+  transition:max-width .4s ease .4s,opacity .3s ease .4s,transform .5s cubic-bezier(.3,1.5,.5,1) .4s}
+.mstage.uml.m2 .vw .o,.mstage.uml.m3 .vw .o{max-width:0;opacity:0;transform:translateY(.5em)}
+.mstage.uml.m2 .vw .n,.mstage.uml.m3 .vw .n{max-width:1.4em;opacity:1;transform:none}
+.mstage .end{max-width:0;opacity:0;transform:translateY(-.6em);background:var(--mark-bg);color:var(--mark-fg);border-radius:3px;transition:max-width .45s ease,opacity .3s ease,transform .5s cubic-bezier(.3,1.5,.5,1)}
+.mstage.m3 .end{max-width:4em;opacity:1;transform:none;padding:0 .04em}
+.mstage .end:empty{display:none}
+.mstage .zero{font-size:.4em;color:var(--muted);font-family:var(--f-body);font-weight:400;align-self:center;opacity:0;transition:opacity .4s}
+.mstage.m3 .zero{opacity:1}
+
+/* in + das → ins */
+.merge{display:flex;align-items:flex-end;gap:0;flex-wrap:wrap;font-family:var(--f-head);font-weight:700;font-size:clamp(2rem,6.5vw,3.4rem);line-height:1.15}
+.merge .p,.merge .d1,.merge .d2,.merge .plus{display:inline-block;overflow:hidden;vertical-align:bottom}
+.merge .plus{color:var(--muted);font-weight:500;max-width:1em;margin:0 .25em;transition:max-width .4s ease,opacity .3s,margin .4s ease}
+.merge .d1{max-width:2em;color:var(--c-das);transition:max-width .45s ease .35s,opacity .35s ease .35s,transform .45s ease .35s}
+.merge .d2{color:var(--c-das);transition:background .3s ease .8s}
+.merge .tw2{display:inline-flex}
+.merge.go .plus{max-width:0;opacity:0;margin:0}
+.merge.go .d1{max-width:0;opacity:0;transform:translateY(.5em)}
+.merge.go .d2{background:var(--mark-bg);color:var(--mark-fg);border-radius:3px}
+.merge .gap{display:none}
+.merge .rest{color:var(--ink);margin-left:.3em}
+
+/* angka: digit → kata */
+.ndig{display:flex;gap:4px;font-family:var(--f-head);font-weight:700;font-size:3rem;font-variant-numeric:tabular-nums;line-height:1}
+.ndig span{padding:0 .08em;border-radius:3px;transition:background .3s,color .3s}
+.ndig span.hi-one{background:color-mix(in srgb,var(--blue) 22%,transparent);color:var(--blue)}
+.ndig span.hi-ten{background:color-mix(in srgb,var(--rand) 20%,transparent);color:var(--rand)}
+.ndig span.hi-hun,.ndig span.hi-th{background:var(--chip-hi)}
+.nword span{opacity:0;transition:opacity .35s ease;display:inline}
+.nword span.vis{opacity:1}
+.nword.instant span{transition:none;opacity:1}
+.nword .th{text-decoration:underline;text-decoration-style:double;text-decoration-thickness:2px;text-underline-offset:6px}
+
+/* kartu artikel */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cards button{border:1px solid var(--line);background:var(--sheet);text-align:left;padding:8px 10px;display:grid;gap:2px;min-height:76px;align-content:start;border-left:5px solid var(--line)}
+.cards button .ar{font-family:var(--f-head);font-weight:700;font-size:1.15rem;min-height:1.2em}
+.cards button .no{font-family:var(--f-head);font-weight:700;font-size:1.35rem;line-height:1.1}
+.cards button small{color:var(--muted);font-size:.82rem}
+.cards.hide button:not(.show) .ar{visibility:hidden}
+.cards button.k-der{border-left-color:var(--c-der)} .cards button.k-das{border-left-color:var(--c-das)} .cards button.k-die{border-left-color:var(--c-die)}
+.cards.hide button:not(.show){border-left-color:var(--line)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--f-head);font-weight:700;font-size:1.2rem}
+.legend span{border-bottom:4px solid currentColor;padding-bottom:1px}
+
+/* janji */
+.reply{display:flex;gap:8px;flex-wrap:wrap}
+.daytab td,.daytab th{text-align:center}
+
+@media (prefers-reduced-motion:reduce){.stage *,.stage *::after,.mstage *,.merge *,.nword span,.tone path,.steps li{transition:none!important;animation:none!important}}
+@media (max-width:520px){.scale{grid-template-columns:repeat(3,minmax(0,1fr))}.scale button b{font-size:1rem}.ndig{font-size:2.3rem}}
+.kt-full td.cf{cursor:pointer;font-size:1.1em}
+.kt-full td.cf:hover{background:var(--chip)}
+.kt-full tr.pl td:first-child{border-left:3px solid var(--blue)}
+.kt-full tr.grp td{background:var(--chip);font-family:var(--f-head);font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.9rem;color:var(--muted);padding:5px 12px}
+/* animasi posisi 2 */
+.wstage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);border:1.5px solid var(--ink);background:var(--sheet)}
+.wcol{display:grid;grid-template-rows:auto 1fr;min-width:0;border-right:1px solid var(--line)}
+.wcol:last-child{border-right:0}
+.wcol.v2{background:color-mix(in srgb,var(--mark-bg) 26%,var(--sheet))}
+.whd{font-family:var(--f-head);font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.9rem;padding:6px 10px;background:var(--chip);border-bottom:1px solid var(--line)}
+.wcol.v2 .whd{background:var(--mark-bg);color:var(--mark-fg)}
+.wslot{min-height:5.4em;padding:14px 10px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+.tok{display:inline-flex;flex-direction:column;position:relative;z-index:1;min-width:0;max-width:100%}
+.tok .tde{font-family:var(--f-head);font-weight:700;font-size:clamp(1.3rem,3.4vw,2.3rem);line-height:1.1;overflow-wrap:break-word}
+.tok .tid{font-style:italic;color:var(--trans);font-size:.85rem;line-height:1.25;width:fit-content}
+.tok.q .tde{color:var(--rand)}
+.tok.q{z-index:3}
+.tok.asked .tde{color:var(--rand);text-decoration:line-through;text-decoration-thickness:.08em}
+.tok.out{opacity:0;transform:scale(.6);transition:opacity .45s,transform .45s}
+.tok.pop{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.wcol.v2.hold{animation:hold 1.3s ease}
+@keyframes hold{0%,100%{box-shadow:inset 0 0 0 0 var(--rand)}25%,75%{box-shadow:inset 0 0 0 3px var(--rand)}}
+@media (prefers-reduced-motion:reduce){.tok,.wcol{animation:none!important;transition:none!important}}
+@media (max-width:520px){.whd{font-size:.78rem;padding:5px 6px}.whd-x{display:none}.wslot{padding:10px 6px;min-height:4.6em}.tok .tde{font-size:1.15rem}.tok .tid{font-size:.75rem}}
+/* tebak sein/haben */
+.guess .g-cell{display:inline-block;min-width:3.4em;border:1px dashed var(--muted);background:var(--chip);border-radius:3px;padding:0 .4em;text-align:center}
+.guess .g-cell:not(.show) .v{visibility:hidden}
+
+/* posisi 2 */
+.slots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);border:1.5px solid var(--ink)}
+.slots>div{padding:10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.slots>div:nth-child(3n){border-right:0}
+.slots .hd{font-family:var(--f-head);font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.95rem;background:var(--chip)}
+.slots .v2{background:color-mix(in srgb,var(--mark-bg) 30%,var(--sheet))}
+.slots .hd.v2{background:var(--mark-bg);color:var(--mark-fg)}
+.build{display:grid;gap:12px}
+.line-target{min-height:3.2em;border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0}
+.wchip{border:1.5px solid var(--ink);background:var(--sheet);padding:6px 12px;font-weight:700;font-size:1.15rem;border-radius:3px;position:relative}
+.line-target .wchip{background:var(--chip)}
+.line-target .wchip[data-pos]::after{content:attr(data-pos);position:absolute;top:-1.15em;left:2px;font-size:.7rem;color:var(--muted);font-weight:400}
+.line-target .wchip[data-pos="2"]{background:var(--mark-bg);color:var(--mark-fg)}
+.fb{font-weight:700}
+.fb.good{color:var(--trans)} .fb.bad{color:var(--rand)}
+
+/* kenalan */
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.form label{display:grid;gap:4px;font-size:.9rem;color:var(--muted)}
+.form input,.form select{border:1px solid var(--line);background:var(--sheet);padding:7px 9px;border-radius:4px;font-size:1rem;color:var(--ink);min-width:0;width:100%}
+.langs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.98rem}
+.langs label{display:inline-flex;gap:6px;align-items:center;color:var(--ink)}
+.profile{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+
+/* alfabet */
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
+.abc button{border:1px solid var(--line);background:var(--sheet);padding:8px 4px 6px;display:grid;justify-items:center;gap:0}
+.abc button b{font-family:var(--f-head);font-size:2rem;line-height:1}
+.abc button small{font-size:.85rem;color:var(--muted)}
+.abc button.diff{border-color:var(--rand)}
+.abc button.diff small{color:var(--rand);font-weight:700}
+.abc button.on{background:var(--mark-bg);color:var(--mark-fg)}
+.abc button.on small{color:var(--mark-fg)}
+.spell{display:flex;flex-wrap:wrap;gap:6px}
+.spell span{display:grid;justify-items:center;border:1px solid var(--line);background:var(--chip);padding:4px 8px;min-width:2.6em}
+.spell span b{font-family:var(--f-head);font-size:1.4rem;line-height:1.1}
+.spell span small{font-size:.8rem;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row input[type=text],.row input[type=number]{border:1px solid var(--line);background:var(--sheet);padding:7px 10px;border-radius:4px;font-size:1.05rem;min-width:0;color:var(--ink)}
+
+/* angka */
+.n20{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.n20 button{border:1px solid var(--line);background:var(--sheet);text-align:left;padding:6px 10px;display:grid;gap:0}
+.n20 button b{font-family:var(--f-head);font-size:1.6rem;line-height:1.05;font-variant-numeric:tabular-nums}
+.n20 button span{font-weight:700}
+.n20 button small{color:var(--muted);font-size:.8rem}
+.nword{font-family:var(--f-head);font-weight:700;font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;overflow-wrap:anywhere}
+.nword .one{color:var(--blue)} .nword .und{color:var(--muted);font-weight:500} .nword .ten{color:var(--rand)} .nword .hun{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.ndigit{font-family:var(--f-head);font-weight:700;font-size:3rem;font-variant-numeric:tabular-nums;line-height:1}
+
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--blue)}
+details[open] summary{margin-bottom:12px}
+.foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;max-width:70ch}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:14px}
+  .toc{top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding:8px 0;gap:8px;border-bottom:1px solid var(--line)}
+  .toc .brand{display:none}
+  .toc ol{display:flex;overflow-x:auto;gap:4px;padding-bottom:4px}
+  .toc a{white-space:nowrap;grid-template-columns:auto auto;gap:4px}
+  .tools{grid-auto-flow:column;justify-content:start;overflow-x:auto;align-items:center}
+  .tools .lbl,.tools .hint{display:none}
+  :root{--gut:34px}
+  .sheet{padding:26px 16px 40px calc(var(--gut) + 14px)}
+  .sec-h .nr{left:calc(-1 * var(--gut) - 14px);font-size:1.8rem;top:2px}
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  body{font-size:1.02rem}
+  .slots{font-size:.9rem}
+  .slots>div{padding:8px 6px}
+  .day button b{font-size:.92rem}
+  .panel{padding:14px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .flash{animation:fl .5s ease-out}
+  @keyframes fl{from{background:var(--mark-bg)}to{background:transparent}}
+}
+.arthint tr.grp td{font-family:var(--f-head);font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.95rem;padding:6px 12px;background:var(--chip);border-left:5px solid currentColor}
+.arthint td .hint{margin-top:4px}
+.arthint td b{white-space:nowrap}
+
+/* ---- Kapitel 4 ---- */
+h3 small.hint{font-weight:400}
+.seg.meals{flex-wrap:wrap}
+.cards button{color:var(--ink)}
+.cards button:hover{border-color:var(--ink)}
+#food.cards{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+
+/* toko & ungkapan */
+.shops{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.shops button{border:1.5px solid var(--line);background:var(--sheet);padding:10px 12px;text-align:left;display:grid;gap:2px;align-content:start;color:var(--ink)}
+.shops button b{font-family:var(--f-head);font-size:1.2rem;line-height:1.15}
+.shops button small{color:var(--muted);font-size:.84rem;line-height:1.3}
+.shops button:hover{border-color:var(--ink)}
+.shops button[aria-pressed="true"]{border-color:var(--ink);box-shadow:4px 4px 0 var(--chip-hi)}
+.chip[aria-pressed="true"] span{color:inherit}
+
+/* pasangan */
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.pairs button{border:1px solid var(--line);background:var(--sheet);color:var(--ink);text-align:left;padding:8px 12px;display:block;font-family:var(--f-head);font-weight:700;font-size:1.2rem}
+.pairs button small{display:block;font-family:var(--f-body);font-weight:400;font-size:.82rem;color:var(--muted);visibility:hidden}
+.pairs button:not(.show) .p2{color:transparent;border-bottom:2px dotted var(--muted)}
+.pairs button:not(.show) .p2 span{color:transparent}
+.pairs button.show small{visibility:visible}
+.pairs button.show{background:var(--chip)}
+.pairs button:hover{border-color:var(--ink)}
+
+/* Akkusativ stage */
+.astage{display:grid;gap:14px;border:1.5px solid var(--ink);background:var(--sheet);padding:16px 18px}
+.arow{display:grid;grid-template-columns:10em minmax(0,1fr);gap:14px;align-items:end}
+.arow .lbl{font-family:var(--f-head);font-size:.92rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-bottom:.35em}
+.astage .ln .de{font-family:var(--f-head);font-weight:700;font-size:clamp(1.3rem,3.6vw,2.15rem);line-height:1.2}
+.art1{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--mark-bg) 75%,transparent) 58%)}
+#akr2{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.astage.r2 #akr2{opacity:1;transform:none}
+
+/* morph umum: bagian lama → bagian baru */
+.mo{display:inline-flex;align-items:baseline;white-space:nowrap}
+.mo .o,.mo .n{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom}
+.mo .o{max-width:6em;transition:max-width .55s ease .1s,opacity .4s,transform .45s}
+.mo .n{max-width:0;opacity:0;transform:translateY(-.5em);color:var(--rand);transition:max-width .55s ease .2s,opacity .5s ease .35s,transform .5s ease .35s}
+.go .mo .o{max-width:0;opacity:0;transform:translateY(.5em)}
+.go .mo .n{max-width:7em;opacity:1;transform:none;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--mark-bg) 80%,transparent) 58%)}
+.mo .ck{display:inline-block;font-size:.55em;color:var(--trans);margin-left:.2em;opacity:0;transform:scale(.3);transition:opacity .4s ease .4s,transform .5s cubic-bezier(.3,1.6,.5,1) .4s}
+.go .mo .ck{opacity:1;transform:none}
+.aktab td .ln .de{font-size:1.15rem}
+.aktab .g-cell u{text-decoration:none;background:var(--mark-bg);color:var(--mark-fg);border-radius:2px;padding:0 .05em}
+
+/* pembuat kalimat */
+.bld{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px 14px;align-items:start}
+.blab{font-family:var(--f-head);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.9rem;color:var(--muted);padding-top:.45em}
+.bout{border:1.5px solid var(--ink);background:var(--sheet);padding:14px 18px;display:grid;gap:6px;min-height:6em}
+.bout .ln .de{font-family:var(--f-head);font-weight:700;font-size:clamp(1.35rem,3.6vw,2.2rem);line-height:1.2}
+.bout mark.e{font-weight:inherit}
+.bout .g-cell{cursor:default}
+.bout.guess .g-cell{cursor:pointer}
+
+/* dialog */
+.dlg{gap:6px}
+.dl{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;align-items:baseline;padding:4px 0;border-bottom:1px dashed var(--line)}
+.dl:last-child{border-bottom:0}
+.dl .who{font-family:var(--f-head);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.dl.p .who{color:var(--blue)}
+.akk{transition:background .3s,box-shadow .3s;border-radius:2px}
+.akk-on .akk{background:color-mix(in srgb,var(--mark-bg) 70%,transparent);color:var(--mark-fg);box-shadow:0 0 0 2px color-mix(in srgb,var(--mark-bg) 70%,transparent)}
+.btn.sm{padding:3px 10px;font-size:.9rem}
+
+/* harga */
+#pr-in{width:7.5em;font-size:1.1rem;padding:6px 10px;border:1.5px solid var(--ink);background:var(--sheet);color:var(--ink);border-radius:3px}
+.price{border:1.5px solid var(--ink);background:var(--sheet);padding:16px 18px;display:grid;gap:8px}
+.pnum{font-family:var(--f-head);font-weight:700;font-size:clamp(2.4rem,8vw,4rem);line-height:1;font-variant-numeric:tabular-nums}
+.pword{font-family:var(--f-head);font-weight:700;font-size:clamp(1.3rem,3.8vw,2rem);line-height:1.2;min-height:1.3em}
+.pe{color:var(--blue)} .pc{color:var(--rand)}
+.price .g-cell{cursor:pointer}
+.pword.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+
+/* konjugasi */
+.cjtab td.vf{font-family:var(--f-head);font-size:1.55rem;font-weight:700;cursor:pointer}
+.cjtab tr:not(:first-child){opacity:0;transform:translateX(-10px);transition:opacity .4s ease var(--d,0s),transform .4s ease var(--d,0s)}
+.cjtab.in tr{opacity:1;transform:none}
+.cjtab tr.chg td{transition:background .5s}
+.cjtab.go tr.chg td{background:color-mix(in srgb,var(--mark-bg) 22%,var(--sheet))}
+.cjtab mark.e{font-weight:inherit;padding:0 .04em}
+
+/* kuis */
+.mq{font-family:var(--f-head);font-weight:700;font-size:clamp(1.35rem,3.6vw,2.1rem);line-height:1.25}
+.mq .gap{display:inline-block;min-width:3.5em;border-bottom:3px solid var(--ink);text-align:center;color:var(--muted)}
+.mq .gap.fill{color:var(--ink);background:color-mix(in srgb,var(--mark-bg) 70%,transparent)}
+.mq .gap.fill.bad{box-shadow:inset 0 -3px 0 var(--rand)}
+.btn.wbtn{font-family:var(--f-head);font-size:1.25rem;min-width:6em}
+
+/* posisi */
+.tok.tm .tde{color:var(--trans)}
+.tok.sj .tde{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--blue)}
+.scale button{color:var(--ink)}
+
+/* umlaut */
+.umpairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.umb{border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);text-align:left;padding:10px 12px;display:grid;grid-template-columns:auto auto auto;justify-content:start;column-gap:10px;row-gap:2px;align-items:baseline;font-family:var(--f-head);font-weight:700;font-size:1.3rem}
+.umb small{grid-column:1/-1;font-family:var(--f-body);font-weight:400;font-size:.82rem;color:var(--muted)}
+.umb .arr{color:var(--muted)}
+.umb:hover{border-color:var(--ink)}
+.umtips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.umt{border:1.5px solid var(--ink);background:var(--sheet);padding:12px 14px;display:grid;gap:8px;align-content:start}
+.umt .ub{font-family:var(--f-head);font-weight:700;font-size:2.6rem;line-height:1;color:var(--rand)}
+.umt p{margin:0;font-size:.95rem}
+.umw{display:flex;flex-wrap:wrap;gap:6px}
+.umw mark.e{padding:0 .04em}
+.umw button{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:4px 10px;display:inline-block;text-align:left;font-family:var(--f-head);font-weight:700;font-size:1.1rem}
+.umw button small{display:block;font-family:var(--f-body);font-weight:400;font-size:.78rem;color:var(--muted)}
+
+/* plural */
+.pltab td.plf,#fdpl td.plf{font-family:var(--f-head);font-weight:700;font-size:1.3rem;cursor:pointer}
+#pl-rule{font-size:1.1rem;margin:0}
+
+@media (prefers-reduced-motion:reduce){.mo *,#akr2,.cjtab tr,.akk{transition:none!important}.pword.pop{animation:none}}
+@media (max-width:640px){
+  .arow{grid-template-columns:1fr;gap:4px}
+  .arow .lbl{padding-bottom:0}
+  .bld{grid-template-columns:1fr;gap:4px}
+  .blab{padding-top:6px}
+  .dl{grid-template-columns:1fr;gap:0}
+  .scale{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .colh.sp{display:none}
+}
+#posstage .tok .tde{font-size:clamp(1.1rem,2.7vw,1.95rem);overflow-wrap:normal;hyphens:manual}
+@media (max-width:640px){#posstage .tok .tde{overflow-wrap:anywhere;font-size:1.05rem}}
+
+/* ===== Kapitel 5 ===== */
+/* Kaan */
+.kaan{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.kaan button{border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);text-align:left;padding:8px 10px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;row-gap:2px;align-content:start;opacity:.6;transition:opacity .3s,border-color .3s,box-shadow .3s}
+.kaan button .kn{grid-row:1/3;font-family:var(--f-head);font-weight:700;font-size:1.6rem;line-height:1;color:var(--rand)}
+.kaan button b{font-family:var(--f-head);font-size:1.12rem;line-height:1.15}
+.kaan button small{color:var(--muted);font-size:.8rem;line-height:1.3}
+.kaan button.on{opacity:1;border-color:var(--ink)}
+.kaan button.now{box-shadow:4px 4px 0 var(--mark-bg)}
+.kaan button:hover{opacity:1}
+.kstory{min-height:3em}
+.kstory .ln{animation:pop .45s ease}
+.kstory .ln:not(:last-child){opacity:.8}
+
+/* jam */
+.clockwrap{display:grid;grid-template-columns:minmax(160px,250px) minmax(0,1fr);gap:22px;align-items:center}
+#clock,#qclock{width:100%;height:auto;display:block}
+.cf{fill:var(--sheet);stroke:var(--ink);stroke-width:3}
+.tb{stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+.ts{stroke:var(--muted);stroke-width:1}
+.tn{fill:var(--ink);font-family:var(--f-head);font-weight:700;font-size:15px;text-anchor:middle}
+.hh,.mh{transform-box:view-box}
+.hh{stroke:var(--ink);stroke-width:7;stroke-linecap:round;transition:transform .6s cubic-bezier(.4,1.3,.5,1);transform-origin:100px 100px}
+.mh{stroke:var(--rand);stroke-width:4;stroke-linecap:round;transition:transform .6s cubic-bezier(.4,1.3,.5,1);transform-origin:100px 100px}
+.cc{fill:var(--ink)}
+.cinfo{display:grid;gap:12px;min-width:0}
+.cdig{font-family:var(--f-head);font-weight:700;font-size:clamp(2.4rem,7vw,3.8rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--blue)}
+.crow{display:grid;gap:2px}
+.crow .lbl{font-family:var(--f-head);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.crow .ln .de{font-family:var(--f-head);font-weight:700;font-size:clamp(1.3rem,3.4vw,2rem);line-height:1.2}
+#clock-panel .g-cell{cursor:default}
+#clock-panel.guess .g-cell{cursor:pointer;min-width:8em;text-align:left}
+.cqwrap{display:grid;grid-template-columns:minmax(140px,200px) minmax(0,1fr);gap:22px;align-items:center}
+.cqr{display:grid;gap:12px;min-width:0}
+.btn.wbtn.good{background:color-mix(in srgb,var(--trans) 22%,var(--sheet));border-color:var(--trans)}
+.btn.wbtn.bad{background:color-mix(in srgb,var(--rand) 18%,var(--sheet));border-color:var(--rand);text-decoration:line-through}
+@media (prefers-reduced-motion:reduce){.hh,.mh{transition:none}}
+
+/* kalender */
+.cal{border-collapse:collapse;width:100%;min-width:560px}
+.cal th,.cal td{border:1px solid var(--line);padding:4px;vertical-align:top;text-align:left}
+.cal th{font-family:var(--f-head);font-weight:700;background:var(--chip);padding:6px 8px;white-space:nowrap}
+.cal th .id-h{display:block;font-family:var(--f-body);font-weight:400;font-style:italic;color:var(--trans);font-size:.78rem}
+.calb{width:100%;min-height:3.2em;border:1px solid transparent;background:none;color:var(--ink);text-align:left;padding:4px 6px;font-size:.92rem;line-height:1.25;border-radius:3px}
+.calb:hover{border-color:var(--ink);background:var(--chip)}
+.calb[aria-pressed="true"]{background:var(--mark-bg);color:var(--mark-fg)}
+.out{min-height:3em}
+.z-am,.z-um,.z-vb{padding:0 .12em;border-radius:3px;font-weight:700}
+.z-am{color:var(--blue);box-shadow:inset 0 -.18em 0 color-mix(in srgb,var(--blue) 35%,transparent)}
+.z-um{color:var(--rand);box-shadow:inset 0 -.18em 0 color-mix(in srgb,var(--rand) 35%,transparent)}
+.z-vb{color:var(--trans);box-shadow:inset 0 -.18em 0 color-mix(in srgb,var(--trans) 35%,transparent)}
+#cal-out .ln .de{font-family:var(--f-head);font-weight:700;font-size:clamp(1.25rem,3.2vw,1.9rem);line-height:1.25}
+
+/* keluarga */
+.fam{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.fam button{border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);text-align:left;padding:10px 12px;display:grid;gap:2px;align-content:start}
+.fam button b{font-family:var(--f-head);font-size:1.35rem;line-height:1.1}
+.fam button small{color:var(--muted);font-size:.85rem;line-height:1.3}
+.fam button:hover{border-color:var(--ink)}
+.fam button[aria-pressed="true"]{border-color:var(--ink);box-shadow:4px 4px 0 var(--mark-bg)}
+.fam button.me{background:var(--chip);cursor:default;border-style:dashed}
+.pw{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--mark-bg) 80%,transparent) 58%);padding:0 .06em}
+.pw.pop{display:inline-block;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+#fam-out .ln .de{font-family:var(--f-head);font-weight:700;font-size:clamp(1.25rem,3.2vw,1.9rem);line-height:1.25}
+.fcards{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.cards button.k-pl{border-left-color:var(--muted)}
+
+/* tabel possessiv */
+.ptab{border-collapse:collapse;width:100%;min-width:480px}
+.ptab th,.ptab td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:middle}
+.ptab th{font-family:var(--f-head);font-weight:700;background:var(--chip);line-height:1.2}
+.ptab td.pf{font-family:var(--f-head);font-weight:700;font-size:1.35rem;cursor:pointer}
+.ptab td.pf:hover{background:var(--chip)}
+.ptab mark.e{font-weight:inherit;padding:0 .04em}
+
+/* Satzklammer 4 kolom */
+.kstage{display:grid;grid-template-columns:minmax(min-content,1fr) minmax(min-content,auto) minmax(0,1.4fr) minmax(min-content,auto);border:1.5px solid var(--ink);background:var(--sheet)}
+.kstage .tok .tde{font-size:clamp(1.1rem,2.6vw,1.9rem);overflow-wrap:normal;hyphens:manual}
+.kcol{display:grid;grid-template-rows:auto 1fr;min-width:0;border-right:1px solid var(--line)}
+.kcol:last-child{border-right:0}
+.kcol.v2{background:color-mix(in srgb,var(--mark-bg) 26%,var(--sheet))}
+.kcol.v2 .whd{background:var(--mark-bg);color:var(--mark-fg)}
+.kcol.ve{background:color-mix(in srgb,var(--blue) 8%,var(--sheet))}
+.kcol.ve .whd{background:color-mix(in srgb,var(--blue) 22%,var(--sheet))}
+.kstage.done .kcol.v2,.kstage.done .kcol.ve{box-shadow:inset 0 -4px 0 var(--rand)}
+.tok.inf .tde{color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.tok.inf .go .mo .n{color:var(--blue)}
+u.inf{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--blue);color:var(--blue)}
+#sk-out .ln .de,#mc-out .ln .de{font-family:var(--f-head);font-weight:700;font-size:clamp(1.2rem,3vw,1.8rem);line-height:1.25}
+@media (max-width:620px){.kstage{grid-template-columns:minmax(min-content,1fr) minmax(min-content,1fr)}.kstage .tok .tde{font-size:1.05rem}.kcol:nth-child(2){border-right:0}.kcol:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* peran */
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.role{border:1.5px solid var(--ink);background:var(--sheet);padding:12px 14px;display:grid;gap:8px;align-content:start;position:relative}
+.role .rn{font-family:var(--f-head);font-weight:700;font-size:1.8rem;line-height:1;color:var(--rand)}
+.role.tip2{grid-column:1/-1;border-style:dashed}
+.role.tip2 .rn{color:var(--trans)}
+.polite button small{visibility:visible}
+#vs-q{min-height:1.4em}
+
+/* r */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.rgrid button{border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);padding:10px 12px;display:grid;gap:3px;text-align:left;align-content:start}
+.rgrid button b{font-family:var(--f-head);font-size:1.45rem;line-height:1.1}
+.rgrid button small{color:var(--muted);font-size:.82rem}
+.rgrid .rb{font-family:var(--f-head);font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.04em;width:fit-content;padding:0 6px;border-radius:3px;visibility:hidden}
+.rgrid .rb.r-r{background:color-mix(in srgb,var(--blue) 18%,var(--sheet));color:var(--blue)}
+.rgrid .rb.r-a{background:color-mix(in srgb,var(--rand) 18%,var(--sheet));color:var(--rand)}
+.rgrid button.show .rb{visibility:visible;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.rgrid button.show .rr{color:var(--rand)}
+.rgrid button.heard:not(.show){border-color:var(--ink);border-style:dashed}
+.rgrid button:hover{border-color:var(--ink)}
+
+/* ADUSO */
+.adtab{border-collapse:collapse;width:100%;min-width:560px}
+.adtab th,.adtab td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.adtab th{font-family:var(--f-head);font-weight:700;background:var(--chip);font-size:.9rem;text-transform:uppercase;letter-spacing:.05em}
+.adtab td{font-family:var(--f-head);font-weight:700;font-size:1.3rem}
+.adtab td.p0{color:var(--muted);background:repeating-linear-gradient(45deg,var(--chip) 0 6px,var(--sheet) 6px 12px)}
+.adtab td.pv{background:color-mix(in srgb,var(--mark-bg) 45%,var(--sheet));color:var(--ink)}
+
+@media (max-width:620px){.clockwrap,.cqwrap{grid-template-columns:1fr}#clock{max-width:230px;margin:0 auto}#qclock{max-width:190px;margin:0 auto}.bld{grid-template-columns:1fr}.blab{padding-top:0}}
+/* ===== Kapitel 7 ===== */
+.kjtab td{vertical-align:middle}
+.kjtab td.pf{text-align:center;font-family:var(--f-head);font-weight:700;font-size:1.15rem}
+.kjtab .ln{margin:0}
+.kjtab.guess .g-cell{min-width:3.5em}
+#dttab td.pf,#ottab td.pf{font-size:1.02rem}
+#dttab.guess .g-cell,#ottab.guess .g-cell{min-width:7em}
+#mit-out .ln .de,#ort-out .ln:last-child .de,#dice-out .ln .de{font-family:var(--f-head);font-weight:700;font-size:clamp(1.3rem,3.4vw,2rem);line-height:1.25}
+#pc button:disabled,#anna button:disabled{opacity:.45;cursor:default}
+#pc-out .ln .de,#anna-out .ln .de{font-size:1.08rem}
+#anna-out .ln.bad .de{color:var(--rand)}
+.partln .pnr{display:inline-block;min-width:12em;font-family:var(--f-head);font-weight:700;color:var(--blue)}
+.partln .ptx{color:var(--muted)}
+#parts.guess .g-cell{min-width:10em}
+#topics .scrow .ln:first-child .de{font-family:var(--f-head);font-weight:700;color:var(--blue)}
+#topics.guess .g-cell{min-width:12em}
+.qde{color:var(--ink)}
+#matab td,#mptab td{vertical-align:middle}
+#mptab .ln{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <nav class="toc" aria-label="Daftar isi">
+    <p class="brand">Netzwerk neu A1 · Kapitel 7</p>
+    <ol id="toc">
+      <li><a href="#alltag"><span>1</span>Pagi Adnan</a></li>
+      <li><a href="#konj"><span>2</span>und · oder · aber</a></li>
+      <li><a href="#dativ"><span>3</span>Dativ: mit dem …</a></li>
+      <li><a href="#laut"><span>4</span>Lafal s · sch · st</a></li>
+      <li><a href="#ort"><span>5</span>Wohin? Wo? Woher?</a></li>
+      <li><a href="#ablauf"><span>6</span>Komputer: zuerst – dann</a></li>
+      <li><a href="#brief"><span>7</span>Surat: Anrede &amp; Gruß</a></li>
+      <li><a href="#smalltalk"><span>8</span>Small talk · doch</a></li>
+      <li><a href="#modul"><span>9</span>📘 Modul Kapitel VII</a></li>
+    </ol>
+    <div class="tools">
+      <span class="lbl">Ukuran teks</span>
+      <div class="seg" id="size" role="group" aria-label="Ukuran teks">
+        <button type="button" data-v="1" aria-pressed="true">A</button>
+        <button type="button" data-v="1.15" aria-pressed="false">A+</button>
+        <button type="button" data-v="1.3" aria-pressed="false">A++</button>
+      </div>
+      <span class="lbl">Terjemahan</span>
+      <div class="seg" id="trans" role="group" aria-label="Terjemahan">
+        <button type="button" data-v="on" aria-pressed="true">Tampil</button>
+        <button type="button" data-v="off" aria-pressed="false">Tutup</button>
+      </div>
+      <span class="lbl">Suara</span>
+      <div class="seg" id="rate" role="group" aria-label="Kecepatan suara">
+        <button type="button" data-v="0.9" aria-pressed="true">Normal</button>
+        <button type="button" data-v="0.65" aria-pressed="false">Pelan</button>
+      </div>
+      <p class="hint">Klik ikon speaker untuk mendengar bahasa Jerman. Kalau terjemahan ditutup, klik kotak abu-abu untuk membuka satu per satu.</p>
+    </div>
+  </nav>
+
+  <main class="sheet" id="sheet">
+    <header class="top">
+      <p class="kick">Kapitel 7 · bahan untuk dijelaskan di kelas</p>
+      <h1>Arbeitsalltag</h1>
+      <p>Keseharian kerja. Di bab ini murid bercerita tentang pagi dan pekerjaannya, berbicara dengan rekan kerja, menyebut tempat, menjelaskan urutan kegiatan di komputer, membaca dan membalas surat, dan berbasa-basi (small talk). Grammatiknya: kata sambung und / oder / aber, kasus Dativ setelah mit, keterangan tempat dengan zu / bei / aus / von / in, dan zuerst – dann.</p>
+    </header>
+
+    <!-- 1 ALLTAG -->
+    <section class="sec" id="alltag">
+      <div class="sec-h"><span class="nr">1</span><span class="de-t">Ein Morgen von Adnan</span><h2>Pagi hari Adnan</h2></div>
+      <p class="lead">Lima foto di hlm. 80–81. Banyak kegiatannya memakai <b>kata kerja terpisah</b> dari Kapitel 6: einen Kaffee <b>mit</b>nehmen, ein Paket <b>an</b>nehmen.</p>
+      <div class="panel" id="adn-panel">
+        <div class="ph">Was macht Adnan? <small>latihan 1a–1b · audio 2.1–2.5</small>
+          <span class="seg" id="adnguess" role="group" aria-label="Mode tebak"><button type="button" data-v="off" aria-pressed="true">Tampilkan</button><button type="button" data-v="on" aria-pressed="false">Mode tebak</button></span>
+        </div>
+        <div class="shops acts" id="adn"></div>
+        <div class="out lines" id="adn-out" aria-live="polite"></div>
+        <p class="hint">Mode tebak: kegiatannya ditutup. Murid menebak dalam bahasa Jerman, lalu guru klik kartunya. Kunci 1b: A1 · B4 · C2 · D5 · E3 (nomor percakapan).</p>
+      </div>
+      <div class="cols">
+        <div class="lines dlg">
+          <p class="colh">Gespräch 1 – di kafe (1c, audio 2.1)</p>
+          <p class="ln"><span class="id">Selamat pagi.</span><span class="de">● Guten Morgen.</span></p>
+          <p class="ln"><span class="id">Pagi! Satu kopi untuk dibawa, ya.</span><span class="de">○ Morgen! Einen Kaffee zum Mitnehmen, bitte.</span></p>
+          <p class="ln"><span class="id">Besar atau kecil? – Besar.</span><span class="de">● Groß oder klein? ○ Groß.</span></p>
+          <p class="ln"><span class="id">Baik. Totalnya 3,60 €.</span><span class="de">● Alles klar. Das macht dann 3,60 €.</span></p>
+          <p class="ln"><span class="id">Ini. Tidak ada gula?</span><span class="de">○ Hier bitte. Haben Sie keinen Zucker?</span></p>
+          <p class="ln"><span class="id">Ada kok. Ini dia. – Ah, terima kasih.</span><span class="de">● Doch. Hier steht er. ○ Ah, danke.</span></p>
+        </div>
+        <div class="awas tip"><span class="tag">Ihr Morgen (1e)</span>
+          <p class="ln"><span class="id">Jam tujuh saya bangun. Lalu saya sarapan.</span><span class="de">Um sieben Uhr stehe ich auf. Dann frühstücke ich.</span></p>
+          <p class="ln"><span class="id">Saya naik bus ke tempat kerja. Di bus kadang saya bertemu rekan kerja.</span><span class="de">Ich fahre mit dem Bus zur Arbeit. Im Bus treffe ich manchmal eine Kollegin.</span></p>
+          <p>Perhatikan „<b>Doch</b>“ di percakapan 1 – jawaban untuk pertanyaan negatif (bagian 8).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 KONJ -->
+    <section class="sec" id="konj">
+      <div class="sec-h"><span class="nr">2</span><span class="de-t">Sätze verbinden: und, oder, aber</span><h2>Menggabungkan kalimat</h2></div>
+      <p class="lead"><b>und</b> (dan), <b>oder</b> (atau), <b>aber</b> (tetapi) duduk di <b>posisi 0</b> – di luar kalimat. Sesudahnya kalimat berjalan biasa: kata kerja tetap di <b>posisi 2</b>. Sebelum <b>aber</b> selalu ada <b>koma</b>.</p>
+      <div class="panel" id="kj-panel">
+        <div class="ph">Kalimat dari blog Laura <small>latihan 2c · hlm. 82 · kotak G</small>
+          <span class="seg" id="kjguess" role="group" aria-label="Mode tebak"><button type="button" data-v="off" aria-pressed="true">Tampilkan</button><button type="button" data-v="on" aria-pressed="false">Mode tebak</button></span>
+        </div>
+        <div class="tw"><table class="ptab kjtab" id="kjtab"></table></div>
+        <p class="hint">Mode tebak: kolom posisi 0 ditutup. Murid memilih und / oder / aber, lalu guru klik kotaknya. Tanda (ich) = subjek sama boleh dihilangkan setelah und / oder.</p>
+      </div>
+      <div class="panel" id="kq-panel">
+        <div class="ph">Kuis lem kalimat <small id="kq-count"></small></div>
+        <div class="mq" id="kq-q"></div>
+        <div class="row" id="kq-btn"></div>
+        <div id="kq-fb" aria-live="polite"></div>
+        <div class="row"><button type="button" class="btn" id="kq-next">Soal berikutnya</button></div>
+      </div>
+      <div class="awas"><span class="tag">Awas</span>
+        <p>Setelah aber <b>jangan</b> membalik subjek dan kata kerja kalau subjeknya di posisi 1:</p>
+        <p class="ln"><span class="id">✗ … tetapi kecil. (salah)</span><span class="de" data-nospk>✗ …, aber ist es klein.</span></p>
+        <p class="ln"><span class="id">✓ … tetapi kecil.</span><span class="de">…, aber es ist klein.</span></p>
+        <p class="ln"><span class="id">✓ … tetapi besok ia pulang larut. (morgen di posisi 1)</span><span class="de">…, aber morgen bleibt er lang.</span></p>
+      </div>
+    </section>
+
+    <!-- 3 DATIV -->
+    <section class="sec" id="dativ">
+      <div class="sec-h"><span class="nr">3</span><span class="de-t">Dativ: bestimmter und unbestimmter Artikel · mit + Dativ</span><h2>Dativ setelah mit</h2></div>
+      <p class="lead">Setelah <b>mit</b> (dengan / naik) artikel berganti ke <b>Dativ</b>: der → <b>dem</b>, das → <b>dem</b>, die → <b>der</b>, jamak → <b>den</b> + kata benda <b>-n</b>. Hafalan: <b>m – r – m – n</b>.</p>
+      <div class="panel" id="dt-panel">
+        <div class="ph">Tabel artikel <small>kotak G hlm. 83 · hlm. 89</small>
+          <span class="seg" id="dtguess" role="group" aria-label="Mode tebak"><button type="button" data-v="off" aria-pressed="true">Tampilkan</button><button type="button" data-v="on" aria-pressed="false">Mode tebak</button></span>
+        </div>
+        <div class="tw"><table class="ptab" id="dttab"></table></div>
+        <p class="hint">Mode tebak: baris Dativ ditutup – klik kotak untuk membuka dan mendengar.</p>
+      </div>
+      <div class="panel" id="mit-panel">
+        <div class="ph">Pembuat frasa „mit …“
+          <span class="seg" id="mitart" role="group" aria-label="Jenis artikel"><button type="button" data-v="b" aria-pressed="true">der / die / das</button><button type="button" data-v="u" aria-pressed="false">ein / eine</button></span>
+        </div>
+        <div class="chips" id="mitn"></div>
+        <div class="bout" id="mit-out" aria-live="polite"></div>
+      </div>
+      <div class="panel" id="dice-panel">
+        <div class="ph">Mit wem machen Sie das? <small>latihan 3d · lempar dadu dua kali</small></div>
+        <div class="dice"><span class="die" id="d1">⚀</span><span class="die" id="d2">⚀</span></div>
+        <div class="bout" id="dice-out" aria-live="polite"></div>
+        <div class="row"><button type="button" class="btn pri" id="roll">Lempar dadu</button></div>
+      </div>
+      <div class="cols">
+        <div class="lines">
+          <p class="colh">Dari dialog Laura &amp; Adnan (3a, audio 2.6)</p>
+          <p class="ln"><span class="id">Kamu harus bicara dengan bos.</span><span class="de">Du musst mit der Chefin sprechen.</span></p>
+          <p class="ln"><span class="id">Aku pergi dengan seorang teman pr dan seorang teman lk ke konser.</span><span class="de">Ich fahre mit einer Freundin und einem Freund zu einem Konzert.</span></p>
+          <p class="ln"><span class="id">Mungkin kita naik U-Bahn lalu taksi.</span><span class="de">Vielleicht fahren wir mit der U-Bahn und dann mit dem Taxi.</span></p>
+          <p class="ln"><span class="id">Aku ingin merayakan bersama semua karyawan.</span><span class="de">Ich möchte gern mit allen Mitarbeitern feiern.</span></p>
+        </div>
+        <div class="awas"><span class="tag">Awas</span>
+          <p>„Naik bus“ = <b>mit dem Bus</b>. Jalan kaki = <b>zu Fuß</b> (tanpa mit).</p>
+          <p class="ln"><span class="id">Dengan siapa Laura pergi?</span><span class="de">Mit wem fährt Laura?</span></p>
+          <p><b>wem</b> = bentuk Dativ dari wer. Kunci 3c: einem Freund · dem Taxi · einer Freundin · den Mitarbeitern.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 LAUT -->
+    <section class="sec" id="laut">
+      <div class="sec-h"><span class="nr">4</span><span class="de-t">Aussprache · s – sch – st</span><h2>Lafal s · sch · st</h2></div>
+      <p class="lead"><b>sch</b> dibaca seperti „<b>sy</b>“ (Tisch). <b>st</b> dan <b>sp</b> di <b>awal kata atau awal suku kata</b> dibaca „<b>scht</b>“ / „<b>schp</b>“ (Stress, Früh-stück, Sport). Di <b>tengah atau akhir</b> kata: „<b>st</b>“ biasa (Fest, lustig).</p>
+      <div class="panel" id="st-panel">
+        <div class="ph">Latihan 4a–4c · hlm. 83 · audio 2.7–2.8
+          <span class="seg" id="stguess" role="group" aria-label="Mode tebak"><button type="button" data-v="on" aria-pressed="true">Mode tebak</button><button type="button" data-v="off" aria-pressed="false">Tampilkan</button></span>
+        </div>
+        <div class="rgrid" id="stgrid"></div>
+        <p class="hint">Mode tebak: klik kata, dengarkan, murid menebak bunyinya. Klik lagi untuk membuka jawabannya.</p>
+      </div>
+    </section>
+
+    <!-- 5 ORT -->
+    <section class="sec" id="ort">
+      <div class="sec-h"><span class="nr">5</span><span class="de-t">Ortsangaben: Präpositionen mit Dativ</span><h2>Wohin? Wo? Woher?</h2></div>
+      <p class="lead">Bahasa Indonesia cukup memakai ke / di / dari. Bahasa Jerman memilih menurut <b>pertanyaan</b> dan <b>jenis tempat</b>. <b>Orang</b>: zu – bei – von. <b>Gedung</b>: zu – in – aus. Semuanya + <b>Dativ</b>.</p>
+      <div class="panel" id="ort-panel">
+        <div class="ph">Pembuat kalimat tempat <small>latihan 5c–5f · hlm. 84–85</small>
+          <span class="seg" id="ortq" role="group" aria-label="Pertanyaan"><button type="button" data-v="0" aria-pressed="true">Wohin? ➜</button><button type="button" data-v="1" aria-pressed="false">Wo? ●</button><button type="button" data-v="2" aria-pressed="false">Woher? ⬅</button></span>
+        </div>
+        <div class="bld">
+          <span class="blab">Orang</span><div class="chips" id="ortp"></div>
+          <span class="blab">Tempat</span><div class="chips" id="ortb"></div>
+        </div>
+        <div class="bout" id="ort-out" aria-live="polite"></div>
+      </div>
+      <div class="panel" id="ot-panel">
+        <div class="ph">Ringkasan <small>kotak G + ! hlm. 84</small>
+          <span class="seg" id="otguess" role="group" aria-label="Mode tebak"><button type="button" data-v="off" aria-pressed="true">Tampilkan</button><button type="button" data-v="on" aria-pressed="false">Mode tebak</button></span>
+        </div>
+        <div class="tw"><table class="ptab" id="ottab"></table></div>
+        <p class="hint">Bentuk singkat: zu + dem → <b>zum</b> · zu + der → <b>zur</b> · bei + dem → <b>beim</b> · von + dem → <b>vom</b> · in + dem → <b>im</b>.</p>
+      </div>
+      <div class="cols">
+        <div class="lines">
+          <p class="colh">Kalimat 5c (kunci: A4 · B1 · C5 · D3 · E2 · F6)</p>
+          <p class="ln"><span class="id">Sore hari Julia pergi ke bos.</span><span class="de">Am Nachmittag geht Julia zum Chef.</span></p>
+          <p class="ln"><span class="id">Tom keluar dari bank dan bertemu Julia.</span><span class="de">Tom kommt aus der Bank und trifft Julia.</span></p>
+          <p class="ln"><span class="id">Jam 15 Julia ada di tempat bos.</span><span class="de">Um 15 Uhr ist Julia beim Chef.</span></p>
+          <p class="ln"><span class="id">Julia datang dari tempat bos dan bertemu Tom.</span><span class="de">Julia kommt vom Chef und trifft Tom.</span></p>
+        </div>
+        <div class="awas"><span class="tag">Awas</span>
+          <p class="ln"><span class="id">ke dokter (bukan „ins Arzt“)</span><span class="de">zum Arzt</span></p>
+          <p class="ln"><span class="id">pulang – di rumah</span><span class="de">nach Hause – zu Hause</span></p>
+          <p>Di kunci resmi Klett 5c tercetak „E4“ – salah cetak. Yang benar <b>E2</b> (Tom keluar dari bank).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 ABLAUF -->
+    <section class="sec" id="ablauf">
+      <div class="sec-h"><span class="nr">6</span><span class="de-t">Abläufe beschreiben: zuerst – dann</span><h2>Komputer &amp; urutan kegiatan</h2></div>
+      <p class="lead"><b>zuerst</b> (pertama), <b>dann</b> (lalu), <b>danach</b> (sesudah itu) duduk di <b>posisi 1</b>. Kata kerja langsung di posisi 2, subjek sesudahnya: „<b>Zuerst fährt</b> Tom den Computer hoch.“</p>
+      <div class="panel" id="pc-panel">
+        <div class="ph">Im Büro: Was muss Tom zuerst machen? <small>latihan 6a–6b · hlm. 85</small></div>
+        <div class="shops" id="pc"></div>
+        <div class="out lines" id="pc-out" aria-live="polite"></div>
+        <div class="row"><button type="button" class="btn" id="pc-reset">Mulai lagi</button></div>
+        <p class="hint">Klik langkah-langkahnya sesuai urutan. Setiap klik membuat kalimat dengan zuerst / dann / danach. Kunci 6a: 1A · 2C · 3B · 4E · 5D · 6F.</p>
+      </div>
+      <div class="panel" id="anna-panel">
+        <div class="ph">Was muss Anna machen? <small>latihan 10b · hlm. 88 · video adegan 16</small></div>
+        <div class="shops" id="anna"></div>
+        <div class="out lines" id="anna-out" aria-live="polite"></div>
+        <div class="row"><button type="button" class="btn" id="anna-reset">Mulai lagi</button><button type="button" class="btn pri" id="anna-key">Tampilkan kunci</button></div>
+      </div>
+      <div class="awas tip"><span class="tag">Gut gesagt: Probleme mit Medien (audio 2.10)</span>
+        <p class="ln"><span class="id">Tidak ada sinyal. – Wi-Fi-nya lambat sekali.</span><span class="de">Ich habe kein Netz. – Das WLAN ist so langsam.</span></p>
+        <p class="ln"><span class="id">Sudah berhari-hari saya offline. – Sial, baterai saya habis.</span><span class="de">Ich bin seit Tagen offline. – Mist, mein Akku ist leer.</span></p>
+      </div>
+    </section>
+
+    <!-- 7 BRIEF -->
+    <section class="sec" id="brief">
+      <div class="sec-h"><span class="nr">7</span><span class="de-t">Briefe verstehen und beantworten · Briefstandards</span><h2>Surat: Anrede &amp; Gruß</h2></div>
+      <p class="lead">Surat punya bagian tetap (8a). Salam pembuka dan penutup bergantung pada <b>siapa</b> penerimanya: laki-laki (Herr) atau perempuan (Frau), akrab atau formal.</p>
+      <div class="panel" id="parts-panel">
+        <div class="ph">Briefstandards <small>latihan 8a · hlm. 86</small>
+          <span class="seg" id="partguess" role="group" aria-label="Mode tebak"><button type="button" data-v="off" aria-pressed="true">Tampilkan</button><button type="button" data-v="on" aria-pressed="false">Mode tebak</button></span>
+        </div>
+        <div class="lines letter" id="parts"></div>
+      </div>
+      <div class="panel" id="an-panel">
+        <div class="ph">Pembuat Anrede &amp; Gruß <small>8b · kotak hlm. 89</small></div>
+        <div class="row">
+          <span class="seg" id="ansex" role="group" aria-label="Penerima"><button type="button" data-v="f" aria-pressed="true">Frau Arends</button><button type="button" data-v="m" aria-pressed="false">Herr Palco</button><button type="button" data-v="p" aria-pressed="false">tidak dikenal</button></span>
+          <span class="seg" id="anreg" role="group" aria-label="Gaya"><button type="button" data-v="i" aria-pressed="true">akrab</button><button type="button" data-v="f" aria-pressed="false">formal</button></span>
+        </div>
+        <div class="lines letter" id="an-out" aria-live="polite"></div>
+      </div>
+      <div class="awas"><span class="tag">Awas</span>
+        <p>Laki-laki: <b>Lieber</b> Herr … / <b>Sehr geehrter</b> Herr … · Perempuan: <b>Liebe</b> Frau … / <b>Sehr geehrte</b> Frau … Sesudah salam ada <b>koma</b>, lalu kalimat mulai dengan <b>huruf kecil</b>.</p>
+        <p class="ln"><span class="id">Ibu Arends yang baik, terima kasih banyak atas surat Anda.</span><span class="de">Liebe Frau Arends, vielen Dank für Ihren Brief.</span></p>
+      </div>
+    </section>
+
+    <!-- 8 SMALLTALK -->
+    <section class="sec" id="smalltalk">
+      <div class="sec-h"><span class="nr">8</span><span class="de-t">Small Talk machen · Antworten auf Ja-/Nein-Fragen</span><h2>Small talk &amp; ja – nein – doch</h2></div>
+      <p class="lead">Small talk Jerman pendek dan ringan: cuaca, olahraga, keluarga, akhir pekan. <b>Bukan</b> politik, agama, uang, penyakit, atau gosip tentang rekan lain (9c).</p>
+      <div class="panel" id="st9-panel">
+        <div class="ph">Zu welchem Thema passen die Sätze? <small>latihan 9d · kotak hlm. 89</small>
+          <span class="seg" id="tguess" role="group" aria-label="Mode tebak"><button type="button" data-v="off" aria-pressed="true">Tampilkan</button><button type="button" data-v="on" aria-pressed="false">Mode tebak</button></span>
+        </div>
+        <div id="topics"></div>
+        <p class="hint">Mode tebak: temanya ditutup. Murid menebak (Wetter, Sport, Familie, Wochenende), lalu klik. Kunci 9d: A 1, 6 · B 3, 7 · C 2, 4 · D 5, 8.</p>
+      </div>
+      <div class="panel" id="dq-panel">
+        <div class="ph">Ja, nein oder doch? <small id="dq-count"></small></div>
+        <div class="mq" id="dq-q"></div>
+        <p class="hint" id="dq-s"></p>
+        <div class="row" id="dq-btn"></div>
+        <div id="dq-fb" aria-live="polite"></div>
+        <div class="row"><button type="button" class="btn" id="dq-next">Soal berikutnya</button></div>
+      </div>
+      <div class="awas tip"><span class="tag">Aturan doch</span>
+        <p><b>doch</b> hanya untuk pertanyaan <b>negatif</b> (kein / nicht) kalau jawabannya <b>positif</b>.</p>
+        <p class="ln"><span class="id">Kamu tidak punya janji? – Ada kok. / Tidak.</span><span class="de">Hast du keinen Termin? – Doch. / Nein.</span></p>
+        <p class="ln"><span class="id">Kamu tidak ikut? – Ikut kok, saya pasti ikut.</span><span class="de">Kommst du nicht mit? – Doch, ich komme bestimmt mit.</span></p>
+      </div>
+    </section>
+
+    <!-- 9 MODUL -->
+    <section class="sec" id="modul">
+      <div class="sec-h"><span class="nr">9</span><span class="de-t">📘 Hello Class World · Kapitel VII</span><h2>Materi modul – sudah diperiksa</h2></div>
+      <p class="lead">Modul Kapitel VII (hlm. 18–19) berisi: I. Small Talk machen, II. Doch, III. tabel artikel, IV. preposisi Akkusativ dan Dativ. Isinya sebagian besar benar; di bawah ini versi yang sudah dilengkapi.</p>
+      <div class="panel" id="ma-panel">
+        <div class="ph">III. Artikel: Nominativ – Akkusativ – Dativ <small>modul VII.III</small></div>
+        <div class="tw"><table class="ptab" id="matab"></table></div>
+        <p class="hint">Baris <b>Genitiv</b> di modul (des / eines / keines …) isinya benar, tetapi Genitiv tidak dilatih di Netzwerk neu A1 – cukup dikenalkan.</p>
+      </div>
+      <div class="panel" id="mp-panel">
+        <div class="ph">IV. Präpositionen mit Akkusativ und mit Dativ <small>modul VII.IV</small></div>
+        <div class="tw"><table class="ptab" id="mptab"></table></div>
+      </div>
+      <div class="awas"><span class="tag">Koreksi untuk modul</span>
+        <p>Judul „Präpositionen <b>im</b> Akk und Dativ“ → Präpositionen <b>mit</b> Akkusativ und <b>mit</b> Dativ. „Unbestimmter“ → <b>unbestimmter Artikel</b>; „Negation Artikel“ → <b>Negationsartikel</b>. <b>entlang</b> biasanya di belakang kata benda (den Fluss entlang). Tambahkan <b>in + Dativ</b> untuk Wo? (im Büro) dan catatan <b>jamak Dativ + n</b>. Contoh doch di modul benar – tambahkan jawaban Nein sebagai pembanding.</p>
+      </div>
+      <p class="foot">Sumber: Netzwerk neu A1, Kapitel 7 (Kursbuch hlm. 80–89), kunci jawaban resmi Klett, dan transkrip audio 2.1–2.11, ditambah materi Kapitel VII dari modul A1 „Hello Class World“ (Small Talk machen, Doch, bestimmter und unbestimmter Artikel, Präpositionen). Kesalahan di kunci resmi: 5c „E4“ (salah cetak, yang benar E2). Suara memakai suara bahasa Jerman di komputer atau HP Anda, jadi bunyinya bisa sedikit berbeda di tiap perangkat.</p>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+  var root=document.documentElement, app=document.getElementById('app');
+  var canSpeak='speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined';
+  if(!canSpeak) document.body.classList.add('nospeech');
+  var rate=0.9, deVoice=null;
+  function pickVoice(){ try{ var v=speechSynthesis.getVoices(); deVoice=v.find(function(x){return /^de[-_]DE/i.test(x.lang)})||v.find(function(x){return /^de/i.test(x.lang)})||null; }catch(e){} }
+  if(canSpeak){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+  function say(t){ if(!canSpeak||!t) return; try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang='de-DE'; if(deVoice) u.voice=deVoice; u.rate=rate; speechSynthesis.speak(u);}catch(e){} }
+  var SPK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3l4-3v11l-4-3H3z" fill="currentColor"/><path d="M13 7.5a3.5 3.5 0 0 1 0 5M15.2 5a7 7 0 0 1 0 10" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"/></svg>';
+  function spkBtn(text){ var b=document.createElement('button'); b.type='button'; b.className='spk'; b.innerHTML=SPK; b.setAttribute('aria-label','Dengarkan: '+text); b.dataset.say=text; return b; }
+  function clean(t){ return t.replace(/­/g,'').replace(/[✗✓❗↗↘–☹☺·]/g,' ').replace(/\s+/g,' ').replace(/\s([.,!?])/g,'$1').trim(); }
+  function addSpeakers(scope){
+    (scope||document).querySelectorAll('.ln .de').forEach(function(el){
+      if(el.hasAttribute('data-nospk')||el.querySelector('.spk')) return;
+      el.appendChild(spkBtn(el.dataset.say||clean(el.textContent)));
+    });
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.spk'); if(b){ say(b.dataset.say); return; }
+    var t=e.target.closest('.ln .id, .id-h'); if(t && app.classList.contains('no-id')){ t.classList.toggle('show'); }
+  });
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
+  function strip(s){ return String(s).replace(/<[^>]+>/g,''); }
+  function ln(id,de,sayText){ return '<p class="ln"><span class="id">'+id+'</span><span class="de" data-say="'+esc(sayText||clean(strip(de)))+'">'+de+'</span></p>'; }
+  function seg(id,fn){ var g=document.getElementById(id); g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')}); fn(b.dataset.v); }); }
+  function chipsSel(box,b){ box.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')}); }
+  function chips(box,arr,lab,sel){ sel=sel||0; box.innerHTML=arr.map(function(x,i){return '<button type="button" class="chip" data-i="'+i+'" aria-pressed="'+(i===sel)+'">'+lab(x,i)+'</button>'}).join(''); }
+  function onChip(box,fn){ box.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; chipsSel(box,b); fn(+b.dataset.i); }); }
+  var reduce=!!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function steps(el,n){ [].forEach.call(el.children,function(li,i){ li.classList.toggle('on',i<=n); li.classList.toggle('now',i===n); }); }
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function AC(a){ return a==='der'?'a-der':a==='das'?'a-das':a==='die'?'a-die':''; }
+  function whenSeen(el,fn){ if(!('IntersectionObserver' in window)){ return; } var o=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ o.disconnect(); fn(); } },{threshold:.55}); o.observe(el); }
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+  function morph(oldW,newW,cls){
+    if(oldW===newW) return '<span class="mo same '+(cls||'')+'">'+newW+'<span class="ck" aria-hidden="true">✓</span></span>';
+    var p=0; while(p<oldW.length && p<newW.length && oldW[p]===newW[p]) p++;
+    var q=0; while(q<oldW.length-p && q<newW.length-p && oldW[oldW.length-1-q]===newW[newW.length-1-q]) q++;
+    return '<span class="mo '+(cls||'')+'">'+oldW.slice(0,p)+'<span class="o">'+oldW.slice(p,oldW.length-q)+'</span><span class="n">'+newW.slice(p,newW.length-q)+'</span>'+oldW.slice(oldW.length-q)+'</span>';
+  }
+
+  /* alat */
+  seg('size',function(v){ root.style.fontSize=(parseFloat(v)*100)+'%'; });
+  seg('trans',function(v){ app.classList.toggle('no-id',v==='off'); document.querySelectorAll('.ln .id.show,.id-h.show').forEach(function(x){x.classList.remove('show')}); });
+  seg('rate',function(v){ rate=parseFloat(v); });
+  var links=[].slice.call(document.querySelectorAll('#toc a'));
+  links.forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); var id=a.getAttribute('href').slice(1); var s=document.getElementById(id); if(s) s.scrollIntoView({behavior:'smooth',block:'start'}); try{ history.replaceState(null,'','#'+id);}catch(_){ } }); });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ links.forEach(function(a){ a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id); if(a.classList.contains('on') && window.innerWidth<=900){ try{a.scrollIntoView({block:'nearest',inline:'center'})}catch(_){ } } }); } }); },{rootMargin:'-30% 0px -60% 0px'});
+    document.querySelectorAll('.sec').forEach(function(s){ io.observe(s); });
+  }
+  /* ===== Kapitel 7 ===== */
+  function guessSeg(segId, box, onOff){ seg(segId,function(v){ box.classList.toggle('guess',v==='on'); box.querySelectorAll('.g-cell.show').forEach(function(c){c.classList.remove('show')}); if(onOff) onOff(v==='on'); }); }
+  function gc(v){ return '<span class="g-cell"><span class="v">'+v+'</span></span>'; }
+
+  /* 1 Adnan */
+  var ADN=[['A','einen Kaffee mitnehmen','membawa kopi (take away)',1,'Gespräch 1 – di kafe'],['B','beim Ticketkauf helfen','membantu membeli tiket',4,'Gespräch 4 – di mesin tiket'],
+    ['C','eine Kollegin begrüßen','menyapa rekan kerja (pr)',2,'Gespräch 2 – dengan Laura'],['D','das Kind in den Kindergarten bringen','mengantar anak ke TK',5,'Gespräch 5 – dengan Rita di TK'],['E','ein Paket annehmen','menerima paket',3,'Gespräch 3 – dengan kurir']];
+  var adn=document.getElementById('adn'), adnOut=document.getElementById('adn-out');
+  adn.innerHTML=ADN.map(function(a,i){ return '<button type="button" data-i="'+i+'"><small>Foto '+a[0]+' · '+a[2]+'</small><b>'+gc(a[1])+'</b></button>'; }).join('');
+  adn.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var a=ADN[+b.dataset.i]; b.querySelector('.g-cell').classList.add('show');
+    adn.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    adnOut.innerHTML=ln('Adnan '+a[2]+'. ('+a[4]+' = foto '+a[0]+a[3]+')','Adnan '+(a[0]==='A'?'nimmt einen Kaffee mit':a[0]==='B'?'hilft beim Ticketkauf':a[0]==='C'?'begrüßt eine Kollegin':a[0]==='D'?'bringt das Kind in den Kindergarten':'nimmt ein Paket an')+'.'); addSpeakers(adnOut); say(a[1]); });
+  guessSeg('adnguess',adn);
+
+  /* 2 und oder aber */
+  var KJ=[['Die Firma ist klein,','Perusahaannya kecil,','aber','es','ist','immer was los.','tetapi selalu sibuk.'],
+    ['Die Kollegen sind nett','Rekan-rekannya ramah','und','(sie)','sind','lustig.','dan (mereka) lucu.'],
+    ['Laura trinkt mit Kollegen Kaffee','Laura minum kopi dengan rekan','oder','sie','macht','allein Pause.','atau ia istirahat sendiri.'],
+    ['Mittags isst sie ein Sandwich','Siang hari ia makan sandwich','und','(sie)','trinkt','Apfelschorle.','dan (ia) minum jus apel soda.'],
+    ['Am Abend lernt Laura Deutsch','Malam hari Laura belajar bahasa Jerman','oder','sie','trifft','Freunde aus Spanien.','atau ia bertemu teman dari Spanyol.'],
+    ['Adnan geht heute früh,','Hari ini Adnan pulang cepat,','aber','morgen','bleibt','er lang.','tetapi besok ia pulang larut.']];
+  var kjtab=document.getElementById('kjtab');
+  kjtab.innerHTML='<tr><th>Kalimat 1</th><th>Pos. 0</th><th>Pos. 1</th><th>Pos. 2</th><th>…</th></tr>'+KJ.map(function(k,i){ var full=k[0]+' '+k[2]+' '+k[3].replace(/[()]/g,'')+' '+k[4]+' '+k[5];
+    return '<tr><td><p class="ln"><span class="id">'+k[1]+'</span><span class="de" data-nospk>'+k[0]+'</span></p></td><td class="pf" data-say="'+esc(full.replace(/\s+/g,' '))+'">'+gc('<mark class="e">'+k[2]+'</mark>')+'</td><td>'+k[3]+'</td><td><b>'+k[4]+'</b></td><td><p class="ln"><span class="id">'+k[6]+'</span><span class="de" data-say="'+esc(full.replace(/\s+/g,' '))+'">'+k[5]+'</span></p></td></tr>'; }).join('');
+  kjtab.addEventListener('click',function(e){ var c=e.target.closest('td.pf'); if(!c) return; c.querySelector('.g-cell').classList.add('show'); say(c.dataset.say); });
+  guessSeg('kjguess',kjtab);
+  var KQ=[['Ich arbeite viel,','ich bin glücklich.','aber','Saya banyak bekerja, tetapi saya bahagia.'],['Ich trinke Kaffee','ich esse ein Brötchen.','und','Saya minum kopi dan makan roti.'],
+    ['Fährst du mit dem Bus','fährst du mit der U-Bahn?','oder','Kamu naik bus atau naik U-Bahn?'],['Die Arbeit ist interessant,','sie ist anstrengend.','aber','Pekerjaannya menarik, tetapi melelahkan.'],
+    ['Am Wochenende lese ich','ich sehe einen Film.','oder','Akhir pekan saya membaca atau menonton film.'],['Meine Chefin ist nett','sie erklärt viel.','und','Bos saya ramah dan banyak menjelaskan.'],
+    ['Ich telefoniere gern,','die Computerarbeit finde ich nicht so toll.','aber','Saya suka menelepon, tetapi pekerjaan komputer kurang asyik.'],['Möchtest du Tee','möchtest du Wasser?','oder','Kamu mau teh atau air?']];
+  var kqN=0,kqOk=0,kqI=-1,kqB=document.getElementById('kq-btn'),kqFb=document.getElementById('kq-fb');
+  function kqLoad(){ var n; do{ n=Math.floor(Math.random()*KQ.length); }while(n===kqI); kqI=n; var q=KQ[n];
+    document.getElementById('kq-q').innerHTML=q[0]+' <span class="gap">_____</span> '+q[1];
+    kqB.innerHTML=['und','oder','aber'].map(function(o){ return '<button type="button" class="btn wbtn" data-o="'+o+'">'+o+'</button>'; }).join(''); kqB.dataset.done=''; kqFb.innerHTML='';
+    document.getElementById('kq-count').textContent='benar '+kqOk+' dari '+kqN; }
+  kqB.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b||kqB.dataset.done) return; kqB.dataset.done='1'; var q=KQ[kqI], ok=b.dataset.o===q[2]; kqN++; if(ok) kqOk++;
+    kqB.querySelectorAll('button').forEach(function(x){ x.classList.toggle('good',x.dataset.o===q[2]); x.classList.toggle('bad',x===b&&!ok); });
+    document.getElementById('kq-q').innerHTML=q[0]+' <span class="gap fill '+(ok?'good':'bad')+'">'+q[2]+'</span> '+q[1];
+    kqFb.innerHTML='<p class="fb '+(ok?'good':'bad')+'">'+(ok?'Richtig!':'Leider falsch.')+'</p>'+ln(q[3],q[0]+' '+q[2]+' '+q[1]); addSpeakers(kqFb); say(q[0]+' '+q[2]+' '+q[1]);
+    document.getElementById('kq-count').textContent='benar '+kqOk+' dari '+kqN; });
+  document.getElementById('kq-next').onclick=kqLoad; kqLoad();
+
+  /* 3 Dativ */
+  var dttab=document.getElementById('dttab');
+  var DT=[['Nominativ','der / ein Freund','die / eine Freundin','das / ein Taxi','die / – Mitarbeiter',false],
+    ['Akkusativ','<mark class="e">den</mark> / <mark class="e">einen</mark> Freund','die / eine Freundin','das / ein Taxi','die / – Mitarbeiter',false],
+    ['Dativ','mit <mark class="e">dem</mark> / <mark class="e">einem</mark> Freund','mit <mark class="e">der</mark> / <mark class="e">einer</mark> Freundin','mit <mark class="e">dem</mark> / <mark class="e">einem</mark> Taxi','mit <mark class="e">den</mark> / – Mitarbeiter<mark class="e">n</mark>',true]];
+  dttab.innerHTML='<tr><th></th><th>maskulin<br><small class="hint">teman (lk)</small></th><th>feminin<br><small class="hint">teman (pr)</small></th><th>neutral<br><small class="hint">taksi</small></th><th>jamak<br><small class="hint">karyawan</small></th></tr>'+
+    DT.map(function(r){ return '<tr><td><b>'+r[0]+'</b></td>'+r.slice(1,5).map(function(c){ return r[5]?'<td class="pf" data-say="'+esc(strip(c))+'">'+gc(c)+'</td>':'<td>'+c+'</td>'; }).join('')+'</tr>'; }).join('');
+  dttab.addEventListener('click',function(e){ var c=e.target.closest('td.pf'); if(!c) return; c.querySelector('.g-cell').classList.add('show'); say(c.dataset.say); });
+  guessSeg('dtguess',dttab);
+  var NN=[['Freund','m','teman (lk)','Freund'],['Freundin','f','teman (pr)','Freundin'],['Taxi','n','taksi','Taxi'],['Mitarbeiter','p','para karyawan','Mitarbeitern'],['Chef','m','bos (lk)','Chef'],['Chefin','f','bos (pr)','Chefin'],
+    ['Auto','n','mobil','Auto'],['Bus','m','bus','Bus'],['U-Bahn','f','kereta bawah tanah','U-Bahn'],['Kind','n','anak','Kind'],['Kinder','p','anak-anak','Kindern'],['Kollegen','p','rekan-rekan','Kollegen']];
+  var NOM={m:['der','ein'],f:['die','eine'],n:['das','ein'],p:['die','–']}, DAT={m:['dem','einem'],f:['der','einer'],n:['dem','einem'],p:['den','–']}, GN={m:'maskulin',f:'feminin',n:'neutral',p:'jamak'};
+  var mitBox=document.getElementById('mitn'), mitOut=document.getElementById('mit-out'), mitI=0, mitU=0;
+  chips(mitBox,NN,function(x){ return '<span class="'+AC(NOM[x[1]][0])+'">'+(x[1]==='p'?'die':NOM[x[1]][0])+'</span> '+x[0]; });
+  function mitRender(){ var x=NN[mitI], g=x[1], u=(mitU&&g!=='p')?1:0, na=NOM[g][u], da=DAT[g][u];
+    var nom=(g==='p'&&mitU?'':na+' ')+x[0], dat='mit '+(g==='p'&&mitU?'':'<mark class="e">'+da+'</mark> ')+(x[3]!==x[0]?x[0]+'<mark class="e">'+x[3].slice(x[0].length)+'</mark>':x[0]);
+    var datPlain='mit '+(g==='p'&&mitU?'':da+' ')+x[3];
+    mitOut.innerHTML='<p class="hint">'+GN[g]+' · '+x[2]+(g==='p'&&mitU?' · jamak tidak punya artikel tak tentu':'')+'</p>'+
+      '<p class="ln"><span class="id">'+x[2]+' (Nominativ)</span><span class="de" data-say="'+esc(nom)+'">'+nom+'</span></p>'+
+      '<p class="ln"><span class="id">dengan / naik '+x[2]+' (Dativ)</span><span class="de" data-say="'+esc(datPlain)+'">'+dat+'</span></p>'; addSpeakers(mitOut); }
+  onChip(mitBox,function(i){ mitI=i; mitRender(); say('mit '+((NN[i][1]==='p'&&mitU)?'':DAT[NN[i][1]][(mitU&&NN[i][1]!=='p')?1:0]+' ')+NN[i][3]); });
+  seg('mitart',function(v){ mitU=v==='u'?1:0; mitRender(); }); mitRender();
+  var DV=[['telefonieren','menelepon','Ich telefoniere mit','Saya menelepon'],['Sport machen','berolahraga','Ich mache Sport mit','Saya berolahraga dengan'],['Tee trinken','minum teh','Ich trinke Tee mit','Saya minum teh dengan'],
+    ['sprechen','berbicara','Ich spreche mit','Saya berbicara dengan'],['Deutsch lernen','belajar bahasa Jerman','Ich lerne Deutsch mit','Saya belajar bahasa Jerman dengan'],['arbeiten','bekerja','Ich arbeite mit','Saya bekerja dengan']];
+  var DP=[['der Kollegin','rekan kerja (pr) itu'],['dem Mädchen','anak perempuan itu'],['dem Mann','laki-laki itu'],['einer Freundin','seorang teman (pr)'],['einem Kind','seorang anak'],['einem Freund','seorang teman (lk)']];
+  var FACES='⚀⚁⚂⚃⚄⚅', diceOut=document.getElementById('dice-out');
+  document.getElementById('roll').onclick=function(){ var a=Math.floor(Math.random()*6), b=Math.floor(Math.random()*6); var d1=document.getElementById('d1'), d2=document.getElementById('d2');
+    [d1,d2].forEach(function(d){ d.classList.remove('spin'); void d.offsetWidth; d.classList.add('spin'); }); d1.textContent=FACES[a]; d2.textContent=FACES[b];
+    var tx=DV[a][2]+' '+DP[b][0]+'.'; diceOut.innerHTML='<p class="hint">'+(a+1)+' = '+DV[a][0]+' · '+(b+1)+' = '+DP[b][0].split(' ').slice(1).join(' ')+'</p>'+ln(DV[a][3].replace(' dengan','')+(DV[a][3].indexOf('dengan')>0?' dengan ':' ')+DP[b][1]+'.',DV[a][2]+' <mark class="e">'+DP[b][0].split(' ')[0]+'</mark> '+DP[b][0].split(' ')[1]+'.',tx); addSpeakers(diceOut); setTimeout(function(){ say(tx); },reduce?0:500); };
+
+  /* 4 Lafal */
+  var ST=[['die Schorle','sch','jus soda'],['der Tisch','sch','meja'],['der Bus','s','bus'],['essen','s','makan'],['das Fest','st','pesta'],['der Dienstag','st','Selasa'],['stehen','scht','berdiri'],['der Start','scht','start'],
+    ['meistens','st','biasanya'],['der Stress','scht','stres'],['das Obst','st','buah'],['vorstellen','scht','memperkenalkan'],['das Frühstück','scht','sarapan'],['stimmen','scht','cocok, benar'],['lustig','st','lucu'],['der Durst','st','haus'],['der Sport','schp','olahraga'],['das Spiel','schp','permainan']];
+  var SSND={sch:'„sy“',s:'„s“',st:'„st“',scht:'„scht“',schp:'„schp“'}, SCL={sch:'d-oi',s:'d-au',st:'d-au',scht:'d-ai',schp:'d-ai'};
+  var stg=document.getElementById('stgrid'), stGuess=true;
+  function stRender(){ stg.innerHTML=ST.map(function(w,i){ return '<button type="button" data-i="'+i+'" class="'+(stGuess?'':'show')+'"><b>'+w[0]+'</b><small>'+w[2]+'</small><span class="rb '+SCL[w[1]]+'">'+w[1]+' = '+SSND[w[1]]+'</span></button>'; }).join(''); }
+  stg.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; if(b.classList.contains('heard')||!stGuess) b.classList.add('show'); b.classList.add('heard'); say(ST[+b.dataset.i][0].replace(/^(der|die|das) /,'')); });
+  seg('stguess',function(v){ stGuess=v==='on'; stRender(); }); stRender();
+
+  /* 5 Ort */
+  var OP=[['der Chef','m','bos (lk)','Chef'],['die Chefin','f','bos (pr)','Chefin'],['der Arzt','m','dokter','Arzt'],['die Ärztin','f','dokter (pr)','Ärztin'],['der Zahnarzt','m','dokter gigi','Zahnarzt'],['die Lehrerin','f','guru (pr)','Lehrerin'],['der Hausmeister','m','pengurus gedung','Hausmeister'],['Freunde','p','teman-teman','Freunden']];
+  var OB=[['die Bank','f','bank','Bank'],['die Post','f','kantor pos','Post'],['das Büro','n','kantor','Büro'],['die Firma','f','perusahaan','Firma'],['der Supermarkt','m','supermarket','Supermarkt'],['die Schule','f','sekolah','Schule'],['das Rathaus','n','balai kota','Rathaus'],['die Bäckerei','f','toko roti','Bäckerei']];
+  var Q3=[['Wohin gehst du?','Kamu mau ke mana?','Ich gehe','Saya pergi ke'],['Wo bist du?','Kamu di mana?','Ich bin','Saya ada di'],['Woher kommst du?','Kamu dari mana?','Ich komme','Saya datang dari']];
+  function prepP(g,q){ if(g==='p') return [['zu',''],['bei',''],['von','']][q]; var d=g==='f'?'der':'dem'; var full=[['zu',d],['bei',d],['von',d]][q]; var short={'zu dem':'zum','zu der':'zur','bei dem':'beim','von dem':'vom'}[full.join(' ')]; return short?[short,'']:full; }
+  function prepB(g,q){ var d=g==='f'?'der':'dem'; var full=[['zu',d],['in',d],['aus',d]][q]; var short={'zu dem':'zum','zu der':'zur','in dem':'im'}[full.join(' ')]; return short?[short,'']:full; }
+  var ortQ=0, ortSel=['p',0], op=document.getElementById('ortp'), ob=document.getElementById('ortb'), ortOut=document.getElementById('ort-out');
+  chips(op,OP,function(x){ return x[0]; }); chips(ob,OB,function(x){ return x[0]; },-1);
+  function ortRender(){ var L=ortSel[0]==='p'?OP:OB, x=L[ortSel[1]], pr=(ortSel[0]==='p'?prepP:prepB)(x[1],ortQ), q=Q3[ortQ];
+    var de=q[2]+' <mark class="e">'+pr[0]+(pr[1]?' '+pr[1]:'')+'</mark> '+x[3]+'.', plain=q[2]+' '+pr[0]+(pr[1]?' '+pr[1]:'')+' '+x[3]+'.';
+    var idv=q[3]+' '+x[2]+'.';
+    ortOut.innerHTML='<p class="hint">'+(ortSel[0]==='p'?'orang → zu / bei / von':'gedung / tempat → zu / in / aus')+' · '+(x[1]==='p'?'jamak (+n)':x[1]==='f'?'feminin: der':x[1]==='m'?'maskulin: dem':'neutral: dem')+'</p>'+ln(q[1],q[0])+'<p class="ln"><span class="id">'+idv+'</span><span class="de" data-say="'+esc(plain)+'">'+de+'</span></p>'; addSpeakers(ortOut); return plain; }
+  onChip(op,function(i){ ortSel=['p',i]; ob.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')}); say(ortRender()); });
+  onChip(ob,function(i){ ortSel=['b',i]; op.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')}); say(ortRender()); });
+  seg('ortq',function(v){ ortQ=+v; say(ortRender()); }); ortRender();
+  var ottab=document.getElementById('ottab');
+  var OT=[['orang','zum Chef / zur Chefin','beim Chef / bei der Chefin','vom Chef / von der Chefin','ke bos','di tempat bos','dari bos'],['gedung','zur Bank / zum Büro','in der Bank / im Büro','aus der Bank / aus dem Büro','ke bank / kantor','di bank / kantor','dari bank / kantor']];
+  ottab.innerHTML='<tr><th></th><th>Wohin? ➜</th><th>Wo? ●</th><th>Woher? ⬅</th></tr>'+OT.map(function(r){ return '<tr><td><b>'+r[0]+'</b></td>'+[1,2,3].map(function(j){ return '<td class="pf" data-say="'+esc(r[j])+'">'+gc(r[j].replace(/\b(zum|zur|beim|bei der|vom|von der|in der|im|aus der|aus dem)\b/g,'<mark class="e">$1</mark>'))+'<br><small class="hint">'+r[j+3]+'</small></td>'; }).join('')+'</tr>'; }).join('');
+  ottab.addEventListener('click',function(e){ var c=e.target.closest('td.pf'); if(!c) return; c.querySelector('.g-cell').classList.add('show'); say(c.dataset.say); });
+  guessSeg('otguess',ottab);
+
+  /* 6 Ablauf */
+  var PC=[['A','den Computer hochfahren','menyalakan komputer','fährt','den Computer hoch','menyalakan komputer'],['C','die Datei öffnen','membuka file','öffnet','die Datei','membuka file'],['B','das Passwort eingeben','memasukkan kata sandi','gibt','das Passwort ein','memasukkan kata sandi'],
+    ['E','den Drucker anmachen','menyalakan printer','macht','den Drucker an','menyalakan printer'],['D','die Datei speichern','menyimpan file','speichert','die Datei','menyimpan file'],['F','den Text drucken','mencetak teks','druckt','den Text','mencetak teks']];
+  var WORD=[['Zuerst','Pertama'],['Dann','Lalu'],['Danach','Sesudah itu']];
+  var pc=document.getElementById('pc'), pcOut=document.getElementById('pc-out'), pcN=0;
+  var pcOrder=shuffle(PC.map(function(_,i){return i}));
+  function pcRender(){ pc.innerHTML=pcOrder.map(function(i){ var p=PC[i]; return '<button type="button" data-i="'+i+'"><small>Gambar '+p[0]+' · '+p[2]+'</small><b>'+p[1]+'</b></button>'; }).join(''); pcOut.innerHTML=''; pcN=0; }
+  pc.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b||b.disabled) return; var p=PC[+b.dataset.i]; b.disabled=true; b.setAttribute('aria-pressed','true');
+    var w=WORD[pcN===0?0:(pcN%2?1:2)], de=w[0]+' <b>'+p[3]+'</b> Tom '+p[4]+'.', plain=w[0]+' '+p[3]+' Tom '+p[4]+'.';
+    pcOut.insertAdjacentHTML('beforeend','<p class="ln"><span class="id">'+(pcN+1)+'. '+w[1]+' Tom '+p[5]+'.</span><span class="de" data-say="'+esc(plain)+'">'+(pcN+1)+'. '+de+'</span></p>'); addSpeakers(pcOut); say(plain); pcN++; });
+  document.getElementById('pc-reset').onclick=function(){ pcOrder=shuffle(pcOrder); pcRender(); }; pcRender();
+  var AN=[['G','zur Bank gehen','pergi ke bank'],['B','mit dem Chef sprechen','berbicara dengan bos'],['A','zur Post gehen','pergi ke kantor pos'],['D','im Fitness-Studio trainieren','latihan di pusat kebugaran'],
+    ['C','zum Bahnhof fahren und Oma abholen','ke stasiun dan menjemput nenek'],['F','mit Oma Kaffee trinken','minum kopi dengan nenek'],['E','ins Kino gehen','pergi ke bioskop']];
+  var anna=document.getElementById('anna'), annaOut=document.getElementById('anna-out'), anN=0, anOrder=shuffle(AN.map(function(_,i){return i}));
+  function anRender(){ anna.innerHTML=anOrder.map(function(i){ var a=AN[i]; return '<button type="button" data-i="'+i+'"><small>Foto '+a[0]+' · '+a[2]+'</small><b>'+a[1]+'</b></button>'; }).join(''); annaOut.innerHTML=''; anN=0; }
+  function anLine(i,n){ var a=AN[i], w=WORD[n===0?0:(n%2?1:2)], plain=w[0]+' muss Anna '+a[1]+'.'; return '<p class="ln"><span class="id">'+(n+1)+'. '+w[1]+' Anna harus '+a[2]+'.</span><span class="de" data-say="'+esc(plain)+'">'+(n+1)+'. '+w[0]+' <b>muss</b> Anna '+a[1].replace(/ (gehen|sprechen|trainieren|abholen|trinken)$/,' <b>$1</b>')+'.</span></p>'; }
+  anna.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b||b.disabled) return; var i=+b.dataset.i; b.disabled=true; b.setAttribute('aria-pressed','true');
+    var ok=i===anN; annaOut.insertAdjacentHTML('beforeend',anLine(i,anN).replace('<p class="ln">','<p class="ln'+(ok?'':' bad')+'">')+(ok?'':'<p class="fb bad">Belum tepat – menurut kunci, langkah '+(anN+1)+' adalah foto '+AN[anN][0]+'.</p>')); addSpeakers(annaOut); say(AN[i][1]); anN++; });
+  document.getElementById('anna-reset').onclick=function(){ anOrder=shuffle(anOrder); anRender(); };
+  document.getElementById('anna-key').onclick=function(){ annaOut.innerHTML='<p class="hint">Kunci 10b: A3 · B2 · C5 · D4 · E7 · F6 · G1</p>'+AN.map(function(_,i){ return anLine(i,i); }).join(''); addSpeakers(annaOut); anna.querySelectorAll('button').forEach(function(b){b.disabled=true}); };
+  anRender();
+
+  /* 7 Brief */
+  var parts=document.getElementById('parts');
+  var BP=[['1','der Absender','pengirim','Club Español – Severinstraße 35 – 50769 Köln'],['2','der Empfänger','penerima','Laura Perez García'],['3','die Adresse','alamat','Bonner Str. 112, 50667 Köln'],['4','das Datum','tanggal','15. Mai 20…'],
+    ['5','der Betreff','perihal','Informationen zum Programm und Einladung zum Jahrestreffen'],['6','die Anrede','salam pembuka','Liebe Frau Perez García,'],['7','der Gruß','salam penutup','Viele Grüße und bis bald'],['8','die Unterschrift','tanda tangan / nama','Christiane Arends']];
+  parts.innerHTML=BP.map(function(b){ return '<p class="ln partln"><span class="id">'+b[0]+' · '+b[2]+'</span><span class="de" data-say="'+esc(b[1])+'"><span class="pnr">'+gc(b[0]+' '+b[1])+'</span> <span class="ptx">'+b[3]+'</span></span></p>'; }).join('');
+  parts.addEventListener('click',function(e){ var c=e.target.closest('.g-cell'); if(!c) return; c.classList.add('show'); say(c.closest('.de').dataset.say); });
+  guessSeg('partguess',parts);
+  var anOut=document.getElementById('an-out'), anS='f', anR='i';
+  function anredeRender(){ var A,Gr,ia,ig;
+    if(anS==='p'){ A='Sehr geehrte Damen und Herren,'; ia='Bapak dan Ibu yang terhormat,'; Gr='Mit freundlichen Grüßen'; ig='Hormat saya'; }
+    else if(anR==='i'){ A=anS==='f'?'<mark class="e">Liebe</mark> Frau Arends,':'<mark class="e">Lieber</mark> Herr Palco,'; ia=anS==='f'?'Ibu Arends yang baik,':'Bapak Palco yang baik,'; Gr='Viele Grüße'; ig='Salam hangat'; }
+    else { A=anS==='f'?'<mark class="e">Sehr geehrte</mark> Frau Arends,':'<mark class="e">Sehr geehrter</mark> Herr Palco,'; ia=anS==='f'?'Ibu Arends yang terhormat,':'Bapak Palco yang terhormat,'; Gr='Mit freundlichen Grüßen'; ig='Hormat saya'; }
+    anOut.innerHTML=ln(ia,A)+ln('terima kasih banyak atas surat Anda. …','vielen Dank für Ihren Brief. …')+ln(ig+',',Gr+',')+'<p class="hint">'+(anS==='p'?'Penerima tidak dikenal → selalu formal.':'Kalimat sesudah salam mulai dengan huruf kecil (vielen).')+'</p>'; addSpeakers(anOut); }
+  seg('ansex',function(v){ anS=v; anredeRender(); }); seg('anreg',function(v){ anR=v; anredeRender(); }); anredeRender();
+
+  /* 8 Small talk */
+  var TP=[['Wetter','cuaca',[['Heute ist es wieder heiß.','Hari ini panas lagi.'],['Ach, jetzt regnet es schon wieder. Das ist schrecklich, oder?','Aduh, hujan lagi. Mengerikan, ya?']]],
+    ['Sport','olahraga',[['Mögen Sie eigentlich Sport?','Anda sebenarnya suka olahraga?'],['Sehen Sie auch das Fußballspiel heute Abend?','Anda juga menonton pertandingan bola nanti malam?']]],
+    ['Familie','keluarga',[['Wie geht es Ihren Eltern / Kindern?','Bagaimana kabar orang tua / anak-anak Anda?'],['Wie alt sind Ihre Kinder?','Berapa umur anak-anak Anda?']]],
+    ['Wochenende','akhir pekan',[['Und wie war Ihr Wochenende?','Bagaimana akhir pekan Anda?'],['Endlich Freitag! Und was machen Sie am Wochenende?','Akhirnya Jumat! Apa rencana Anda akhir pekan ini?']]]];
+  var topics=document.getElementById('topics');
+  topics.innerHTML=TP.map(function(t){ return '<div class="scrow"><p class="ln"><span class="id">tentang '+t[1]+'</span><span class="de" data-say="über '+t[0]+' sprechen">'+gc('über '+(t[0]==='Sport'?'':t[0]==='Familie'?'die ':'das ')+t[0]+' sprechen')+'</span></p>'+t[2].map(function(s){ return ln(s[1],s[0]); }).join('')+'</div>'; }).join('');
+  topics.addEventListener('click',function(e){ var c=e.target.closest('.g-cell'); if(!c) return; c.classList.add('show'); });
+  guessSeg('tguess',topics);
+  var DQ=[['Hast du keinen Termin?','Kamu tidak punya janji?','Anda PUNYA janji.','Doch','Doch, ich habe einen Termin.','Ada kok, saya punya janji.'],
+    ['Hast du einen Termin?','Kamu punya janji?','Anda PUNYA janji.','Ja','Ja, ich habe einen Termin.','Ya, saya punya janji.'],
+    ['Kommst du nicht mit?','Kamu tidak ikut?','Anda IKUT.','Doch','Doch, ich komme bestimmt mit.','Ikut kok, saya pasti ikut.'],
+    ['Kommst du nicht mit?','Kamu tidak ikut?','Anda TIDAK ikut.','Nein','Nein, ich komme nicht mit.','Tidak, saya tidak ikut.'],
+    ['Haben Sie keinen Zucker?','Anda tidak punya gula?','Anda (penjual) PUNYA gula.','Doch','Doch, hier steht er.','Ada kok, ini dia.'],
+    ['Trinkst du keinen Kaffee?','Kamu tidak minum kopi?','Anda minum kopi.','Doch','Doch, ich trinke gern Kaffee.','Minum kok, saya suka kopi.'],
+    ['Hast du heute Zeit?','Kamu ada waktu hari ini?','Anda TIDAK punya waktu.','Nein','Nein, ich habe keine Zeit.','Tidak, saya tidak punya waktu.'],
+    ['Arbeitest du heute nicht?','Hari ini kamu tidak bekerja?','Anda BEKERJA hari ini.','Doch','Doch, ich arbeite bis 17 Uhr.','Kerja kok, saya bekerja sampai jam 17.'],
+    ['Essen Sie keinen Schinken?','Anda tidak makan ham?','Anda TIDAK makan ham.','Nein','Nein, ich esse keinen Schinken.','Tidak, saya tidak makan ham.'],
+    ['Möchtest du einen Tee?','Kamu mau teh?','Anda MAU teh.','Ja','Ja, gern!','Ya, mau!']];
+  var dqN=0,dqOk=0,dqI=-1,dqB=document.getElementById('dq-btn'),dqFb=document.getElementById('dq-fb');
+  function dqLoad(){ var n; do{ n=Math.floor(Math.random()*DQ.length); }while(n===dqI); dqI=n; var q=DQ[n];
+    document.getElementById('dq-q').innerHTML='<span class="qde">'+q[0]+'</span> – <span class="gap">_____</span>'; document.getElementById('dq-s').textContent=q[1]+' · Situasi: '+q[2];
+    dqB.innerHTML=['Ja','Nein','Doch'].map(function(o){ return '<button type="button" class="btn wbtn" data-o="'+o+'">'+o+'</button>'; }).join(''); dqB.dataset.done=''; dqFb.innerHTML=''; say(q[0]);
+    document.getElementById('dq-count').textContent='benar '+dqOk+' dari '+dqN; }
+  dqB.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b||dqB.dataset.done) return; dqB.dataset.done='1'; var q=DQ[dqI], ok=b.dataset.o===q[3]; dqN++; if(ok) dqOk++;
+    dqB.querySelectorAll('button').forEach(function(x){ x.classList.toggle('good',x.dataset.o===q[3]); x.classList.toggle('bad',x===b&&!ok); });
+    document.getElementById('dq-q').innerHTML='<span class="qde">'+q[0]+'</span> – <span class="gap fill '+(ok?'good':'bad')+'">'+q[3]+'</span>';
+    var neg=/kein|nicht/.test(q[0]); dqFb.innerHTML='<p class="fb '+(ok?'good':'bad')+'">'+(ok?'Richtig! ':'Leider falsch. ')+(neg?(q[3]==='Doch'?'Pertanyaan negatif + jawaban positif → Doch.':'Pertanyaan negatif + jawaban negatif → Nein.'):'Pertanyaan positif → Ja atau Nein (bukan Doch).')+'</p>'+ln(q[5],q[4]); addSpeakers(dqFb); say(q[4]);
+    document.getElementById('dq-count').textContent='benar '+dqOk+' dari '+dqN; });
+  document.getElementById('dq-next').onclick=dqLoad; dqLoad();
+
+  /* 9 Modul */
+  document.getElementById('matab').innerHTML='<tr><th>Kasus</th><th>Artikel</th><th>maskulin</th><th>feminin</th><th>neutral</th><th>jamak</th></tr>'+
+    [['Nominativ','bestimmt','der','die','das','die'],['','unbestimmt','ein','eine','ein','–'],['','Negation','kein','keine','kein','keine'],
+     ['Akkusativ','bestimmt','<mark class="e">den</mark>','die','das','die'],['','unbestimmt','<mark class="e">einen</mark>','eine','ein','–'],['','Negation','<mark class="e">keinen</mark>','keine','kein','keine'],
+     ['Dativ','bestimmt','<mark class="e">dem</mark>','<mark class="e">der</mark>','<mark class="e">dem</mark>','<mark class="e">den</mark> …<mark class="e">n</mark>'],['','unbestimmt','<mark class="e">einem</mark>','<mark class="e">einer</mark>','<mark class="e">einem</mark>','–'],['','Negation','<mark class="e">keinem</mark>','<mark class="e">keiner</mark>','<mark class="e">keinem</mark>','<mark class="e">keinen</mark> …<mark class="e">n</mark>']]
+    .map(function(r){ return '<tr><td><b>'+r[0]+'</b></td><td><small class="hint">'+r[1]+'</small></td><td>'+r.slice(2).join('</td><td>')+'</td></tr>'; }).join('');
+  document.getElementById('mptab').innerHTML='<tr><th>Kasus</th><th>Präposition</th><th>Contoh</th></tr>'+
+    [['Akkusativ','für','für mich','untukku'],['','ohne','ohne Zucker','tanpa gula'],['','um','um 8 Uhr','jam 8'],['','gegen','gegen Stuttgart','melawan Stuttgart'],['','durch','durch den Park','melewati taman'],['','entlang','den Fluss entlang','menyusuri sungai'],
+     ['Dativ','aus','aus der Bank','dari (dalam) bank'],['','bei','beim Chef','di tempat bos'],['','mit','mit dem Bus','naik bus'],['','nach','nach Hause','pulang'],['','seit','seit drei Jahren','sejak tiga tahun'],['','von','vom Chef','dari bos'],['','zu','zur Arbeit','ke tempat kerja'],['+ Wo?','in','im Büro · in der Bank','di kantor · di bank']]
+    .map(function(r){ return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td><p class="ln"><span class="id">'+r[3]+'</span><span class="de">'+r[2]+'</span></p></td></tr>'; }).join('');
+  addSpeakers();
+})();
+</script>
+</body>
+</html>
