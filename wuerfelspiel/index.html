@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mit wem? Würfelspiel K7</title>
+<meta name="claude:search" content="Permainan dadu untuk kelas bahasa Jerman A1: dua dadu 12 sisi menentukan kegiatan dan orang, lalu murid membuat kalimat dengan mit + Dativ. Ada tombol jawaban dengan akhiran yang disorot, terjemahan bahasa Indonesia, suara, giliran dan poin untuk enam pemain. Tampilan seperti buku tulis kotak-kotak dengan garis margin merah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a classroom game shared on Zoom
+   IDEA a page of a German Schulheft: squared paper, red margin, stabilo marks
+   PICTURE two large dice and the card they produce, drawn big
+   COLOUR paper white, blue grid, ink navy, margin red, stabilo yellow
+   TYPE Kalam for handwriting titles + Source Sans 3 for text
+   LAYOUT dice and card left, players right; phone: title, dice, card, players */
+:root{color-scheme:light dark;--bg:light-dark(#fdfefe,#131a22);--grid:light-dark(#dbe7f3,#1f2a36);--ink:light-dark(#1b2a3c,#e8eef5);--soft:light-dark(#5b6b7d,#9fb0c2);--red:light-dark(#d9434a,#f07a7f);--blue:light-dark(#1f4fa8,#8fb4ff);--hl:light-dark(#ffe45c,#8a7a12);--card:light-dark(#ffffff,#1a2330);--line:light-dark(#c9d6e4,#2c3a4a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+body.big{font-size:21px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 40px max(4vw,16px);position:relative}
+.wrap::before{content:"";position:absolute;top:0;bottom:0;left:max(2vw,6px);border-left:2px solid var(--red);opacity:.8}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+h1{font:700 clamp(32px,5vw,48px)/1.05 Kalam,cursive;margin:0;letter-spacing:-.01em}
+.sub{color:var(--soft);margin:4px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--hl) 45%,var(--card))}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff;font-size:1.1em;padding:10px 26px}
+button.main:hover{background:color-mix(in srgb,var(--blue) 85%,#000)}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+.dice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.die{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.face{width:clamp(76px,10vw,104px);aspect-ratio:1;background:#fff;color:#1b2a3c;border:3px solid #1b2a3c;box-shadow:4px 5px 0 #1b2a3c;clip-path:none;border-radius:22px;display:grid;place-items:center;font:700 clamp(40px,5vw,56px)/1 Kalam,cursive;font-variant-numeric:tabular-nums}
+.face.red{color:#d9434a}
+.face.roll{animation:roll .5s ease-out}
+@keyframes roll{0%{transform:rotate(-200deg) scale(.6)}70%{transform:rotate(12deg) scale(1.05)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.face.roll{animation:none}}
+.lab{font-size:.85em;color:var(--soft);margin:0}
+.val{font:700 clamp(22px,2.6vw,30px)/1.15 Kalam,cursive;margin:2px 0 0}
+.tr{display:block;font-size:13px;color:var(--soft);font-family:"Source Sans 3",sans-serif;font-weight:400}
+body.big .tr{font-size:16px}
+body.notr .tr{visibility:hidden}
+.card{margin-top:20px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:22px 24px}
+.q{font:700 clamp(28px,3.6vw,40px)/1.1 Kalam,cursive;margin:0 0 6px}
+.hint{color:var(--soft);margin:0 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ans{margin-top:18px;padding-top:16px;border-top:2px dashed var(--line);min-height:84px}
+.ans .s{font:700 clamp(24px,3vw,34px)/1.2 Kalam,cursive;margin:0}
+mark{background:var(--hl);color:inherit;padding:0 .15em;border-radius:3px}
+.why{margin:6px 0 0;color:var(--soft)}
+.say{min-height:36px;padding:4px 12px;font-size:14px;margin-left:6px;vertical-align:middle}
+aside{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px}
+aside h2{font:700 26px/1.1 Kalam,cursive;margin:0 0 10px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;border:2px solid transparent}
+li.now{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+li input{font:inherit;font-size:16px;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 2px}
+li b{font:700 24px/1 Kalam,cursive;min-width:1.6em;text-align:right;font-variant-numeric:tabular-nums}
+li button{min-height:36px;min-width:44px;padding:2px 8px}
+.aside-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.legend{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.legend>div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 18px}
+.legend h3{font:700 22px/1.1 Kalam,cursive;margin:0 0 6px}
+.legend p{margin:3px 0}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.dice{grid-template-columns:minmax(0,1fr)}.legend{grid-template-columns:minmax(0,1fr)}.card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div>
+  <h1>Mit wem machen Sie das?</h1>
+  <p class="sub">Kapitel 7 · mit + Dativ · dua dadu 12 sisi, 144 kalimat</p>
+ </div>
+ <div class="tools">
+  <button id="bTr" type="button">Sembunyikan terjemahan</button>
+  <button id="bBig" type="button">Perbesar teks</button>
+ </div>
+</header>
+
+<div class="grid">
+ <main>
+  <div class="dice">
+   <div class="die"><div class="face" id="f1">1</div>
+    <div><p class="lab">Dadu 1 (12 sisi) · kegiatan</p><p class="val" id="v1"></p></div></div>
+   <div class="die"><div class="face red" id="f2">1</div>
+    <div><p class="lab">Dadu 2 (12 sisi) · dengan siapa</p><p class="val" id="v2"></p></div></div>
+  </div>
+
+  <section class="card" aria-live="polite">
+   <p class="q"><span class="tr">Dengan siapa Anda melakukannya?</span>Mit wem machen Sie das?</p>
+   <p class="hint" id="turn"></p>
+   <div class="row">
+    <button class="main" id="bRoll" type="button">Würfeln!</button>
+    <button id="bAns" type="button">Jawaban</button>
+   </div>
+   <div class="ans" id="ans"></div>
+  </section>
+ </main>
+
+ <aside>
+  <h2>Pemain</h2>
+  <ol id="players"></ol>
+  <div class="aside-tools">
+   <button id="bNext" type="button">Giliran berikutnya</button>
+   <button id="bReset" type="button">Nol-kan poin</button>
+  </div>
+ </aside>
+</div>
+
+<section class="legend">
+ <div><h3>Dadu 1 · kegiatan</h3><div id="l1"></div></div>
+ <div><h3>Dadu 2 · orang</h3><div id="l2"></div></div>
+</section>
+<p class="note">Isi dadu ini buatan sendiri untuk latihan mit + Dativ, bukan salinan halaman 83. Nama pemain bisa diganti langsung.</p>
+</div>
+
+<script>
+{
+const ACT=[
+ {de:"ins Kino gehen",id:"pergi ke bioskop",pre:"Ich gehe mit ",post:" ins Kino.",tr:"Saya pergi ke bioskop dengan "},
+ {de:"zu Mittag essen",id:"makan siang",pre:"Ich esse mit ",post:" zu Mittag.",tr:"Saya makan siang dengan "},
+ {de:"Deutsch lernen",id:"belajar bahasa Jerman",pre:"Ich lerne mit ",post:" Deutsch.",tr:"Saya belajar bahasa Jerman dengan "},
+ {de:"zur Arbeit fahren",id:"pergi ke tempat kerja",pre:"Ich fahre mit ",post:" zur Arbeit.",tr:"Saya pergi ke tempat kerja dengan "},
+ {de:"Fußball spielen",id:"main sepak bola",pre:"Ich spiele mit ",post:" Fußball.",tr:"Saya main sepak bola dengan "},
+ {de:"telefonieren",id:"menelepon",pre:"Ich telefoniere mit ",post:".",tr:"Saya menelepon "},
+ {de:"einkaufen",id:"belanja",pre:"Ich kaufe mit ",post:" ein.",tr:"Saya belanja dengan "},
+ {de:"Kaffee trinken",id:"minum kopi",pre:"Ich trinke mit ",post:" Kaffee.",tr:"Saya minum kopi dengan "},
+ {de:"Musik hören",id:"mendengarkan musik",pre:"Ich höre mit ",post:" Musik.",tr:"Saya mendengarkan musik dengan "},
+ {de:"kochen",id:"memasak",pre:"Ich koche mit ",post:".",tr:"Saya memasak dengan "},
+ {de:"nach Bali fliegen",id:"terbang ke Bali",pre:"Ich fliege mit ",post:" nach Bali.",tr:"Saya terbang ke Bali dengan "},
+ {de:"sprechen",id:"berbicara",pre:"Ich spreche mit ",post:".",tr:"Saya berbicara dengan "}
+];
+const PER=[
+ {de:"der Chef",id:"bos (laki-laki)",art:"de",end:"m",noun:"Chef",why:"der → dem",trn:"bos"},
+ {de:"die Kollegin",id:"rekan kerja (perempuan)",art:"de",end:"r",noun:"Kollegin",why:"die → der",trn:"rekan kerja"},
+ {de:"das Kind",id:"anak",art:"de",end:"m",noun:"Kind",why:"das → dem",trn:"anak itu"},
+ {de:"die Eltern",id:"orang tua (jamak)",art:"de",end:"n",noun:"Eltern",why:"jamak: die → den",trn:"orang tua"},
+ {de:"ein Freund",id:"seorang teman",art:"ein",end:"em",noun:"Freund",why:"ein → einem",trn:"seorang teman"},
+ {de:"die Kinder",id:"anak-anak (jamak)",art:"de",end:"n",noun:"Kinder",plus:"n",why:"jamak: die → den, kata benda + n",trn:"anak-anak"},
+ {de:"der Bruder",id:"saudara laki-laki",art:"de",end:"m",noun:"Bruder",why:"der → dem",trn:"saudara laki-laki"},
+ {de:"die Schwester",id:"saudara perempuan",art:"de",end:"r",noun:"Schwester",why:"die → der",trn:"saudara perempuan"},
+ {de:"das Baby",id:"bayi",art:"de",end:"m",noun:"Baby",why:"das → dem",trn:"bayi itu"},
+ {de:"die Freunde",id:"teman-teman (jamak)",art:"de",end:"n",noun:"Freunde",plus:"n",why:"jamak: die → den, kata benda + n",trn:"teman-teman"},
+ {de:"eine Freundin",id:"seorang teman (perempuan)",art:"ein",end:"er",noun:"Freundin",why:"eine → einer",trn:"seorang teman perempuan"},
+ {de:"der Lehrer",id:"guru (laki-laki)",art:"de",end:"m",noun:"Lehrer",why:"der → dem",trn:"guru"}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={a:0,p:0,turn:0,shown:false,players:["Murid 1","Murid 2","Murid 3","Murid 4","Murid 5","Murid 6"],pts:[0,0,0,0,0,0]};
+try{const s=JSON.parse(localStorage.getItem("k7dadu")||"null");if(s&&Array.isArray(s.players)&&s.players.length===6)st={...st,...s,shown:false}}catch(e){}
+const save=()=>{try{localStorage.setItem("k7dadu",JSON.stringify(st))}catch(e){}};
+const setFace=(el,n,anim)=>{el.textContent=n;if(anim){el.classList.remove("roll");void el.offsetWidth;el.classList.add("roll")}};
+const sentence=()=>{const a=ACT[st.a],p=PER[st.p];const w=p.art+p.end;return {html:esc(a.pre)+'<mark>'+esc(w)+'</mark> '+esc(p.noun)+(p.plus?'<mark>'+p.plus+'</mark>':'')+esc(a.post),plain:a.pre+w+" "+p.noun+(p.plus||"")+a.post,tr:a.tr+p.trn+"."}};
+function render(anim){
+ const a=ACT[st.a],p=PER[st.p];
+ setFace($("f1"),st.a+1,anim);setFace($("f2"),st.p+1,anim);
+ $("v1").innerHTML='<span class="tr">'+esc(a.id)+'</span>'+esc(a.de);
+ $("v2").innerHTML='<span class="tr">'+esc(p.id)+'</span>'+esc(p.de);
+ $("turn").textContent="Giliran: "+st.players[st.turn]+". Ucapkan kalimatnya dulu, baru buka jawaban.";
+ if(st.shown){const s=sentence();$("ans").innerHTML='<p class="s"><span class="tr">'+esc(s.tr)+'</span>'+s.html+'<button class="say" id="bSay" type="button">Dengar</button></p><p class="why">'+esc(p.why)+'</p>';$("bSay").onclick=()=>speak(s.plain)}
+ else $("ans").innerHTML='<p class="why">Jawaban muncul di sini.</p>';
+ $("players").innerHTML=st.players.map((n,i)=>'<li class="'+(i===st.turn?"now":"")+'"><input id="pn'+i+'" value="'+esc(n)+'" aria-label="Nama pemain '+(i+1)+'"><b>'+st.pts[i]+'</b><button type="button" data-i="'+i+'" aria-label="Tambah poin">+1</button></li>').join("");
+ st.players.forEach((n,i)=>{$("pn"+i).oninput=e=>{st.players[i]=e.target.value;save();$("turn").textContent="Giliran: "+st.players[st.turn]+". Ucapkan kalimatnya dulu, baru buka jawaban."}});
+ document.querySelectorAll("#players button").forEach(b=>b.onclick=()=>{st.pts[+b.dataset.i]++;save();render(false)});
+}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+$("bRoll").onclick=()=>{st.a=Math.floor(Math.random()*ACT.length);st.p=Math.floor(Math.random()*PER.length);st.shown=false;save();render(true)};
+$("bAns").onclick=()=>{st.shown=true;render(false)};
+$("bNext").onclick=()=>{st.turn=(st.turn+1)%6;st.shown=false;save();render(false)};
+$("bReset").onclick=()=>{st.pts=[0,0,0,0,0,0];save();render(false)};
+$("bTr").onclick=e=>{const on=document.body.classList.toggle("notr");e.target.textContent=on?"Tampilkan terjemahan":"Sembunyikan terjemahan"};
+$("bBig").onclick=e=>{const on=document.body.classList.toggle("big");e.target.textContent=on?"Ukuran biasa":"Perbesar teks"};
+$("l1").innerHTML=ACT.map((a,i)=>'<p><b>'+(i+1)+'</b> · '+esc(a.de)+' <span style="color:var(--soft)">('+esc(a.id)+')</span></p>').join("");
+$("l2").innerHTML=PER.map((p,i)=>'<p><b>'+(i+1)+'</b> · '+esc(p.de)+' <span style="color:var(--soft)">('+esc(p.id)+')</span></p>').join("");
+st.a=2;st.p=5;
+render(false);
+}
+</script>
+</body>
+</html>
